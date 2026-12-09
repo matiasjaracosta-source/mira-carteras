@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mira Carteras</title>
+<meta name="claude:search" content="Tienda online de carteras, bandoleras, totes, mochilas y billeteras de Mira Carteras, con estética minimalista tipo boutique de moda. Se navega por categoría y marca, se agregan productos a una bolsa y el pedido se envía por WhatsApp. Incluye carrusel de tendencias, vista para PC y teléfono, pago con Mercado Pago y dirección para ver los productos en persona.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calma de boutique, pocas palabras, mucho aire, la foto manda.
+   IDEA: el escaparate de una tienda de moda: vitrina grande, percha de tendencias, estanterías por tipo.
+   PICTURE: las fotos reales del catálogo, a sangre, en formato vertical.
+   COLOUR and TYPE: blanco hueso, tinta casi negra, rosa empolvado como acento; Bodoni Moda para la marca y títulos, Jost para todo lo demás.
+   LAYOUT: barra de anuncio, cabecera con categorías, vitrina, carrusel, estanterías por ítem, pago, visita, pie. */
+:root{color-scheme:light dark;--bg:light-dark(#fbf9f7,#161413);--ink:light-dark(#1c1a19,#f1ece8);--mute:light-dark(#77706b,#a9a19b);--line:light-dark(#e6e0db,#2e2a28);--card:light-dark(#f1ece7,#201d1b);--rose:light-dark(#b86f74,#e0a3a6);--rose2:light-dark(#f3e3e1,#3a2a2b);--wa:#1f8f55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.55 Jost,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{min-height:44px;padding:0 20px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:400;font-size:14px;letter-spacing:.02em;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:opacity .2s}
+.btn:hover{opacity:.85}.btn.ghost{background:transparent;color:var(--ink)}.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.app{container-type:inline-size;margin:0 auto;background:var(--bg);transition:max-width .35s ease}
+body.phone{background:light-dark(#e9e4df,#0d0c0c)}
+body.phone .app{max-width:400px;box-shadow:0 0 0 1px var(--line),0 30px 80px -30px rgba(0,0,0,.35);border-radius:28px;overflow:clip;margin:20px auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<style>
+.ann{background:var(--ink);color:var(--bg);font-size:13px;text-align:center;padding:9px 16px}
+.ann b{font-weight:500}
+.hd{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);max-width:none}
+.logo{flex:none;font-family:"Bodoni Moda",Didot,serif;font-size:34px;line-height:1;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.logo i{font-style:italic;color:var(--rose)}
+.nav{display:flex;gap:4px;flex-wrap:wrap;flex:1;justify-content:center}
+.nav button{background:none;border:0;padding:10px 10px;font-size:14px;min-height:44px;border-bottom:1px solid transparent}
+.nav button:hover,.nav button.on{border-color:var(--ink)}
+.tools{display:flex;gap:6px;align-items:center}
+.ico{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;position:relative;border-radius:50%}
+.ico:hover{background:var(--card)}
+.ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4}
+.cnt{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--rose);color:#fff;font-size:11px;font-weight:500;display:grid;place-items:center;padding:0 4px}
+.cnt:empty{display:none}
+.view{position:fixed;left:20px;bottom:20px;z-index:40;display:flex;border:1px solid var(--line);border-radius:22px;padding:3px;background:var(--bg);box-shadow:0 8px 24px -12px rgba(0,0,0,.3)}
+.view button{border:0;background:none;height:36px;padding:0 12px;border-radius:18px;font-size:13px;display:flex;gap:6px;align-items:center}
+.view button.on{background:var(--ink);color:var(--bg)}
+.view svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5}
+.abar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:10px max(5vw,16px);background:var(--rose2);font-size:14px}.abar[hidden]{display:none}.abar .btn{min-height:38px;font-size:13px}#aMsg{color:var(--mute);font-size:13px}
+.srch{display:none;padding:0 max(5vw,16px) 12px}
+.srch.on{display:block}
+.srch input{width:100%;font:inherit;font-size:16px;padding:12px 0;border:0;border-bottom:1px solid var(--ink);background:none;color:var(--ink)}
+@container (max-width:900px){.nav{display:none}.hd .wrap{justify-content:space-between}}
+@media (max-width:760px){.view{display:none}}
+@container (max-width:480px){.logo{font-size:28px}}
+</style>
+<div class="ann">Pago con <b>débito o crédito</b> en máquina Mercado Pago · Todas nuevas y con etiqueta</div>
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="#inicio">Mira <i>Carteras</i></a>
+    <nav class="nav" id="nav" aria-label="Categorías"></nav>
+    <div class="tools">
+
+      <button class="ico" id="bSearch" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+      <button class="ico" id="bFav" aria-label="Favoritas"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="cnt" id="favN"></span></button>
+      <button class="ico" id="bCart" aria-label="Bolsa"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="cnt" id="cartN"></span></button>
+    </div>
+  </div>
+  <div class="abar" id="abar" hidden><span>Hola, estás en <b>modo administradora</b>.</span><button class="btn" id="bEdit">Editar productos</button><span id="aMsg"></span></div>
+  <div class="srch" id="srch"><input id="q" type="search" placeholder="Busca por color, marca o tipo: burdeo, croco, mochila…" aria-label="Buscar productos"></div>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:6px;min-height:min(78vh,720px)}
+.hero figure{margin:0;position:relative;overflow:hidden;background:var(--card)}
+.hero img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 6s ease}
+.hero figure:hover img{transform:scale(1.04)}
+.hero .txt{position:absolute;left:0;right:0;bottom:0;padding:clamp(20px,3vw,44px);color:#fff;background:linear-gradient(transparent,rgba(20,15,14,.62))}
+.hero h1{font-size:clamp(40px,5.4vw,76px);color:#fff}
+.hero h1 i{font-style:italic}
+.hero p{max-width:30ch;margin:10px 0 18px;font-size:17px}
+.hero .btn{background:#fff;color:#1c1a19;border-color:#fff}
+@container (max-width:760px){.hero{grid-template-columns:1fr 1fr;min-height:auto}.hero figure:first-child{grid-column:1/-1;aspect-ratio:4/5}.hero figure:not(:first-child){aspect-ratio:3/4}}
+</style>
+<section class="hero" id="inicio">
+  <figure><img src="img/hero0.jpg" alt="Cartera lila Amphora junto a flores blancas"><div class="txt"><h1>Nuevo stock, <i>para ti</i></h1><p>Carteras, bandoleras, mochilas y billeteras Amphora, Ziôl, Bubba y más.</p><a class="btn" href="#tienda">Ver colección</a></div></figure>
+  <figure><img src="img/hero1.jpg" alt="Cartera de la colección" loading="lazy"></figure>
+  <figure><img src="img/hero2.jpg" alt="Cartera de la colección" loading="lazy"></figure>
+</section>
+
+<style>
+.tr-h{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.tr-h h2{font-size:clamp(32px,3.6vw,48px)}
+.tr-h p{margin:6px 0 0;color:var(--mute)}
+.arrows{display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border:1px solid var(--ink);background:none;border-radius:50%;font-size:18px}
+.arrows button:hover{background:var(--ink);color:var(--bg)}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.rail::-webkit-scrollbar{display:none}
+.slide{flex:0 0 calc((100% - 48px)/4);scroll-snap-align:start;position:relative}
+.slide .ph{aspect-ratio:3/4;overflow:hidden;background:var(--card);position:relative;cursor:zoom-in}
+.slide img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.slide:hover img{transform:scale(1.05)}
+.tag{position:absolute;top:12px;left:12px;background:var(--bg);color:var(--ink);font-size:12px;padding:4px 10px;border-radius:12px}
+.slide h3{font-family:Jost,sans-serif;font-weight:400;font-size:15px;margin-top:10px;line-height:1.35}
+.slide small{color:var(--mute);font-size:13px}
+.slide .row{display:flex;gap:8px;margin-top:10px}
+.slide .row .btn{flex:1;padding:0 10px;font-size:13px}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:18px}
+.dots i{width:24px;height:2px;background:var(--line);transition:background .3s}.dots i.on{background:var(--ink)}
+@container (max-width:980px){.slide{flex-basis:calc((100% - 32px)/3)}}
+@container (max-width:700px){.slide{flex-basis:72%}.arrows{display:none}}
+</style>
+<section class="band" id="tendencia" style="background:var(--rose2)">
+  <div class="wrap">
+    <div class="tr-h"><div><h2>En tendencia</h2><p>Las favoritas de la temporada: croco, acolchados y tonos burdeo.</p></div>
+      <div class="arrows"><button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Siguiente">→</button></div></div>
+    <div class="rail" id="rail" tabindex="0" aria-label="Productos en tendencia"></div>
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+<style>
+.shop-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px;margin-bottom:8px}
+.shop-h h2{font-size:clamp(36px,4.4vw,56px)}
+.shop-h p{margin:6px 0 0;color:var(--mute);max-width:52ch}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:18px 0 6px;position:sticky;top:69px;z-index:10;background:var(--bg)}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:20px;background:none;font-size:14px;white-space:nowrap}
+.chip span{color:var(--mute);margin-left:4px;font-size:12px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.chip.on span{color:inherit;opacity:.7}
+.brands{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0 4px;font-size:14px;color:var(--mute)}
+.brands button{border:0;background:none;min-height:36px;padding:0 8px;font-size:14px;text-decoration:underline transparent;text-underline-offset:4px}
+.brands button.on{color:var(--ink);text-decoration-color:var(--ink)}
+.shelf{margin-top:42px}
+.shelf-h{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:22px}
+.shelf-h h3{font-size:clamp(28px,3vw,38px)}
+.shelf-h span{color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 18px}
+.card .ph{aspect-ratio:3/4;position:relative;overflow:hidden;background:var(--card);cursor:zoom-in}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease,opacity .4s}
+.card:hover img{transform:scale(1.04)}
+.heart{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:0;background:color-mix(in srgb,var(--bg) 85%,transparent);display:grid;place-items:center}
+.heart svg{width:19px;height:19px;fill:none;stroke:var(--ink);stroke-width:1.5;transition:transform .25s}
+.heart.on svg{fill:var(--rose);stroke:var(--rose);transform:scale(1.12)}
+.quick{position:absolute;left:10px;right:10px;bottom:10px;min-height:40px;border:0;background:var(--bg);color:var(--ink);font-size:13px;opacity:0;transform:translateY(8px);transition:.25s}
+.card:hover .quick{opacity:1;transform:none}
+.meta{padding-top:12px}
+.meta small{color:var(--mute);font-size:13px}
+.meta h4{margin:2px 0 0;font-weight:400;font-size:15px;line-height:1.35}
+.meta p{margin:4px 0 0;color:var(--mute);font-size:13px;line-height:1.45}
+.price{display:block;margin-top:6px;font-size:13px;color:var(--rose);font-weight:400}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
+.acts .btn{padding:0 8px;font-size:13px}
+.empty{padding:60px 0;text-align:center;color:var(--mute)}
+.sold .ph img{filter:grayscale(1);opacity:.55}
+.soldtag{position:absolute;inset:auto 0 0 0;background:var(--ink);color:var(--bg);text-align:center;font-size:13px;padding:8px;font-weight:400}
+.slide .soldtag{bottom:0}
+.sold .price{color:var(--mute)}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.adm{display:none;margin-top:12px;padding:12px;border:1px dashed var(--rose);background:var(--rose2);gap:10px}
+body.editing .adm{display:grid}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;min-height:40px;cursor:pointer}
+.sw input{appearance:none;width:46px;height:26px;border-radius:13px;background:var(--line);position:relative;cursor:pointer;transition:background .2s;flex:none;margin:0}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.sw input:checked{background:var(--rose)}.sw input:checked::after{transform:translateX(20px)}
+.pr{display:flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap}
+.pr input{width:100%;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.adm small{color:var(--mute);font-size:12px}
+@container (max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 10px}.acts{grid-template-columns:1fr}.quick{display:none}.chips{top:63px}}
+</style>
+<section class="band" id="tienda">
+  <div class="wrap">
+    <div class="shop-h"><div><h2>La tienda</h2><p>Elige por tipo de cartera. Agrega a tu bolsa las que te gusten y envíanos tu pedido por WhatsApp: te confirmamos precio y disponibilidad al tiro.</p></div></div>
+    <div class="chips" id="chips" role="tablist" aria-label="Filtrar por tipo"></div>
+    <div class="brands" id="brands"></div>
+    <div id="shelves"></div>
+  </div>
+</section>
+
+<style>
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pay>div{padding:clamp(32px,5vw,72px) max(5vw,20px);background:var(--card)}
+.pay .dark{background:var(--ink);color:var(--bg)}
+.pay h2{font-size:clamp(30px,3.4vw,46px);margin-bottom:14px}
+.pay p{max-width:44ch;margin:0 0 20px}
+.term{width:150px;height:210px;border-radius:22px;background:linear-gradient(160deg,#2b2b30,#121214);position:relative;margin:6px 0 26px;box-shadow:0 24px 40px -20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.12)}
+.term::before{content:"";position:absolute;inset:16px 16px 90px;border-radius:10px;background:linear-gradient(160deg,#00b1ea,#0a7fc2)}
+.term::after{content:"débito · crédito";position:absolute;left:0;right:0;top:44px;text-align:center;color:#fff;font-size:12px;font-weight:500}
+.term i{position:absolute;bottom:18px;left:22px;right:22px;height:56px;background:repeating-linear-gradient(90deg,#3a3a40 0 24px,transparent 24px 30px),repeating-linear-gradient(0deg,#3a3a40 0 14px,transparent 14px 21px);background-blend-mode:multiply;opacity:.9;border-radius:4px}
+.pill{display:inline-flex;gap:8px;flex-wrap:wrap}.pill span{border:1px solid currentColor;border-radius:16px;padding:4px 12px;font-size:13px;opacity:.85}
+.addr{font-family:"Bodoni Moda",serif;font-size:clamp(24px,2.6vw,32px);line-height:1.2;margin:0 0 6px}
+@container (max-width:760px){.pay{grid-template-columns:1fr}}
+</style>
+<section class="pay" id="visita">
+  <div class="dark">
+    <h2>Paga como prefieras</h2>
+    <div class="term" aria-hidden="true"><i></i></div>
+    <p>Tenemos máquina de Mercado Pago: puedes pagar con tarjeta de débito o de crédito, en persona o al retirar tu pedido.</p>
+    <div class="pill"><span>Débito</span><span>Crédito</span><span>Mercado Pago</span></div>
+  </div>
+  <div>
+    <h2>Ven a verlas en persona</h2>
+    <p class="addr">Avenida El Peral 277<br>San Sebastián, Cartagena</p>
+    <p>Tócalas, pruébatelas y elige con calma. Escríbenos antes por WhatsApp y te esperamos.</p>
+    <div class="pill" style="gap:10px">
+      <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Avenida+El+Peral+277,+San+Sebasti%C3%A1n,+Cartagena,+Chile" target="_blank" rel="noopener">Cómo llegar</a>
+      <a class="btn wa" id="waVisit" href="#" target="_blank" rel="noopener">Agendar visita</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.ft{padding:48px max(5vw,16px) 90px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;border-top:1px solid var(--line)}
+.ft .logo{font-size:40px}
+.ft p,.ft li{color:var(--mute);font-size:14px}
+.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ft h5{margin:0 0 10px;font-weight:500;font-size:14px}
+@container (max-width:700px){.ft{grid-template-columns:1fr}}
+</style>
+<footer class="ft">
+  <div><span class="logo">Mira <i>Carteras</i></span><p>Carteras, bandoleras, mochilas y billeteras. Todas nuevas y con etiqueta.</p></div>
+  <div><h5>Síguenos</h5><ul>
+    <li><a href="https://www.instagram.com/mira.carteras/" target="_blank" rel="noopener">Instagram · @mira.carteras</a></li>
+    <li>TikTok · mira carteras</li>
+    <li>Facebook · Carolina Mira</li></ul></div>
+  <div><h5>Contacto</h5><ul>
+    <li>WhatsApp · +56 9 4876 9698</li>
+    <li>Avenida El Peral 277, San Sebastián, Cartagena</li>
+    <li>Pago con débito y crédito (Mercado Pago)</li></ul></div>
+</footer>
+</div>
+
+<style>
+.fab{position:fixed;right:20px;bottom:20px;z-index:40;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.4);animation:pulse 2.6s ease-out infinite}
+.fab svg{width:30px;height:30px;fill:#fff}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,143,85,.45)}70%{box-shadow:0 0 0 16px rgba(31,143,85,0)}100%{box-shadow:0 0 0 0 rgba(31,143,85,0)}}
+.veil{position:fixed;inset:0;background:rgba(20,16,15,.45);z-index:50;opacity:0;pointer-events:none;transition:opacity .3s}
+.veil.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--bg);z-index:60;transform:translateX(100%);transition:transform .35s ease;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dr-h{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dr-h h3{font-size:30px}
+.x{width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1}
+.tabs{display:flex;gap:4px;padding:10px 20px 0}
+.tabs button{border:0;background:none;min-height:40px;padding:0 10px;border-bottom:1px solid transparent;font-size:14px}
+.tabs button.on{border-color:var(--ink)}
+.dr-b{flex:1;overflow-y:auto;padding:4px 20px 20px}
+.grp{margin-top:18px}
+.grp h6{margin:0 0 8px;font-size:13px;font-weight:500;color:var(--mute)}
+.line{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.line img{width:72px;height:96px;object-fit:cover;background:var(--card)}
+.line h4{margin:0;font-weight:400;font-size:14px;line-height:1.35}
+.line small{color:var(--mute);font-size:12px}
+.lact{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.qty{display:flex;border:1px solid var(--line);height:34px}
+.qty button{width:32px;border:0;background:none}.qty span{width:26px;display:grid;place-items:center;font-size:14px}
+.mini{border:0;background:none;font-size:13px;text-decoration:underline;text-underline-offset:3px;min-height:34px;padding:0 4px}
+.mini.wa{color:var(--wa)}
+.dr-f{padding:16px 20px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.dr-f input{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);background:none;color:var(--ink)}
+.dr-f p{margin:0;font-size:13px;color:var(--mute)}
+.modal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px;pointer-events:none;opacity:0;transition:opacity .25s}
+.modal.on{opacity:1;pointer-events:auto}
+.mbox{background:var(--bg);width:min(900px,100%);max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;position:relative}
+.mbox img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4;display:block}
+.mtx{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;gap:12px}
+.mtx h3{font-size:clamp(28px,3vw,40px)}.mtx h3 i{color:var(--rose)}
+.mtx p{margin:0}.mtx .btn{width:100%}
+.mbox .x{position:absolute;top:6px;right:6px;background:var(--bg);border-radius:50%}
+@media (max-width:700px){.mbox{grid-template-columns:1fr}.mbox img{aspect-ratio:4/5}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;z-index:80;background:var(--ink);color:var(--bg);padding:12px 20px;font-size:14px;transition:.3s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<div class="view" role="group" aria-label="Vista">
+        <button id="vPc" class="on" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></svg>PC</button>
+        <button id="vPh" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>Teléfono</button>
+      </div>
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" aria-label="Tu bolsa">
+  <div class="dr-h"><h3 id="drT">Tu bolsa</h3><button class="x" id="drX" aria-label="Cerrar">×</button></div>
+  <div class="tabs"><button id="tBag" class="on">Bolsa</button><button id="tFav">Favoritas</button></div>
+  <div class="dr-b" id="drB"></div>
+  <div class="dr-f" id="drF">
+    <input id="nm" placeholder="Tu nombre (opcional)" aria-label="Tu nombre">
+    <a class="btn wa" id="waAll" href="#" target="_blank" rel="noopener">Comprar todo por WhatsApp</a>
+    <p>Te respondemos con precio y disponibilidad. Pagas con débito o crédito en nuestra máquina Mercado Pago.</p>
+  </div>
+</aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const P=[{"id":1,"b":"Amphora","n":"Bolso","c":"Lila","d":"Ecocuero con bolsillo frontal y correa larga.","cat":"Bolsos"},{"id":2,"b":"Amphora","n":"Tote acolchado","c":"Rosa palo","d":"Nylon acolchado con asas mullidas y detalles negros.","cat":"Totes"},{"id":3,"b":"Amphora","n":"Tote","c":"Negro","d":"Ecocuero con panel de gamuza y asas largas.","cat":"Totes"},{"id":4,"b":"Amphora","n":"Cartera de hombro","c":"Crema","d":"Ecocuero suave, incluye tarjetero animal print.","cat":"Carteras"},{"id":5,"b":"Amphora","n":"Cartera acolchada","c":"Negra","d":"Acolchado cuadrado con cierre metálico.","cat":"Carteras"},{"id":6,"b":"Amphora","n":"Tote","c":"Gris","d":"Textil jaspeado con asas negras y correa larga.","cat":"Totes"},{"id":7,"b":"Amphora","n":"Bolso de mano","c":"Negro","d":"Ecocuero con asas cortas y correa larga.","cat":"Bolsos"},{"id":8,"b":"Amphora","n":"Bolso de mano","c":"Negro","d":"Costuras en contraste y correa larga.","cat":"Bolsos"},{"id":9,"b":"Amphora","n":"Bolso de mano","c":"Negro","d":"Herrajes dorados y bolsillos laterales con cierre.","cat":"Bolsos"},{"id":10,"b":"Amphora","n":"Bandolera","c":"Blanca","d":"Bolsillo frontal con cierre y detalles negros.","cat":"Bandoleras"},{"id":11,"b":"Amphora","n":"Bandolera","c":"Blanca","d":"Ecocuero suave con cadena negra.","cat":"Bandoleras"},{"id":12,"b":"Amphora","n":"Bandolera media luna","c":"Negra","d":"Ecocuero granulado, correa ajustable.","cat":"Bandoleras"},{"id":13,"b":"Amphora","n":"Cartera de mano","c":"Negra","d":"Ecocuero granulado con correa larga incluida.","cat":"Carteras"},{"id":14,"b":"Amphora","n":"Bandolera","c":"Negra","d":"Textura en relieve y cierre dorado al frente.","cat":"Bandoleras"},{"id":15,"b":"Amphora","n":"Cartera con tapa","c":"Negra","d":"Cierre metálico con monograma AM.","cat":"Carteras"},{"id":16,"b":"Amphora","n":"Bandolera Anaya","c":"Negra","d":"Efecto croco con cadena dorada.","cat":"Bandoleras"},{"id":17,"b":"Amphora","n":"Bandolera","c":"Burdeo","d":"Ecocuero suave con cadena entrelazada.","cat":"Bandoleras"},{"id":18,"b":"Amphora","n":"Cartera con tapa","c":"Negra","d":"Ecocuero granulado con asa de cadena.","cat":"Carteras"},{"id":19,"b":"Amphora","n":"Bandolera","c":"Crema","d":"Ecocuero con correa ancha de tela negra.","cat":"Bandoleras"},{"id":20,"b":"Amphora","n":"Tote acolchado","c":"Beige","d":"Nylon con asas y correa negras.","cat":"Totes"},{"id":21,"b":"Amphora","n":"Tote de nylon","c":"Taupe","d":"Asas de ecocuero con ojetillos.","cat":"Totes"},{"id":22,"b":"Amphora","n":"Bolso saco","c":"Negro","d":"Cierre de cordón y bolsillo con cierre.","cat":"Bolsos"},{"id":23,"b":"Amphora","n":"Tote","c":"Camel","d":"Colgante con cuentas de madera y correa larga.","cat":"Totes"},{"id":24,"b":"Amphora","n":"Mochila con tapa","c":"Burdeo","d":"Ecocuero con detalle de cadena negra.","cat":"Mochilas"},{"id":25,"b":"Amphora","n":"Mochila con tapa","c":"Negra","d":"Ecocuero con detalle de cadena negra.","cat":"Mochilas"},{"id":26,"b":"Amphora","n":"Mochila con tapa","c":"Negra","d":"Bolsillo frontal con cierre dorado.","cat":"Mochilas"},{"id":27,"b":"Amphora","n":"Mochila con tapa","c":"Negra","d":"Tapa lisa y cuerpo granulado.","cat":"Mochilas"},{"id":28,"b":"Amphora","n":"Mochila Amphora Light","c":"Negra","d":"Nylon liviano con bolsillos frontales.","cat":"Mochilas"},{"id":29,"b":"Amphora","n":"Billetera","c":"Negra","d":"Costuras decorativas en relieve.","cat":"Billeteras"},{"id":30,"b":"Amphora","n":"Billetera","c":"Bronce","d":"Acolchado en V, con muñequera.","cat":"Billeteras"},{"id":31,"b":"Amphora","n":"Billetera","c":"Beige","d":"Acolchado en V, con muñequera.","cat":"Billeteras"},{"id":32,"b":"Amphora","n":"Billetera","c":"Burdeo","d":"Ecocuero granulado con borla.","cat":"Billeteras"},{"id":33,"b":"Amphora","n":"Billetera","c":"Roja","d":"Broche con monograma AM.","cat":"Billeteras"},{"id":34,"b":"Amphora","n":"Billetera","c":"Negra","d":"Gamuza con muñequera.","cat":"Billeteras"},{"id":35,"b":"Amphora","n":"Billetera","c":"Rosa y burdeo","d":"Bicolor con placa metálica.","cat":"Billeteras"},{"id":36,"b":"Amphora","n":"Billetera","c":"Beige","d":"Gamuza con medalla dorada.","cat":"Billeteras"},{"id":37,"b":"Ziôl","n":"Tote","c":"Rosa viejo","d":"Con estuche desmontable y correa larga.","cat":"Totes"},{"id":38,"b":"Ziôl","n":"Bandolera acolchada","c":"Rosa","d":"Correa ancha de tela.","cat":"Bandoleras"},{"id":39,"b":"Ziôl","n":"Tote","c":"Negro","d":"Con borla y medalla colgante.","cat":"Totes"},{"id":40,"b":"Ziôl","n":"Bolso con ojetillos","c":"Beige y azul","d":"Correa decorada con ojetillos metálicos.","cat":"Bolsos"},{"id":41,"b":"Ziôl","n":"Tote croco","c":"Negro","d":"Ecocuero efecto cocodrilo.","cat":"Totes"},{"id":42,"b":"Ziôl","n":"Cartera de mano","c":"Beige","d":"Asas cortas y correa larga.","cat":"Carteras"},{"id":43,"b":"Ziôl","n":"Bolso de mano de nylon","c":"Verde","d":"Asas negras y correa larga.","cat":"Bolsos"},{"id":44,"b":"Ziôl","n":"Tote acolchado","c":"Negro","d":"Nylon puffer con correa larga.","cat":"Totes"},{"id":45,"b":"Ziôl","n":"Cartera de mano","c":"Negra","d":"Detalle de hebilla y correa larga.","cat":"Carteras"},{"id":46,"b":"Ziôl","n":"Cartera de hombro","c":"Camel","d":"Ecocuero suave, amplia.","cat":"Carteras"},{"id":47,"b":"Ziôl","n":"Tote acolchado","c":"Blanco","d":"Asas de cadena entrelazada.","cat":"Totes"},{"id":48,"b":"Ziôl","n":"Cartera de hombro con hebilla","c":"Camel","d":"Cierre de hebilla dorada en D.","cat":"Carteras"},{"id":49,"b":"Ziôl","n":"Cartera de hombro con hebilla","c":"Burdeo","d":"Tira efecto croco y hebilla dorada en D.","cat":"Carteras"},{"id":50,"b":"Ziôl","n":"Cartera de hombro con hebilla","c":"Blanca","d":"Tira beige y hebilla dorada en D.","cat":"Carteras"},{"id":51,"b":"Ziôl","n":"Cartera de mano","c":"Roja","d":"Ecocuero granulado con correa larga.","cat":"Carteras"},{"id":52,"b":"Ziôl","n":"Cartera de hombro","c":"Negra","d":"Ecocuero suave con tira central.","cat":"Carteras"},{"id":53,"b":"Ziôl","n":"Cartera baúl","c":"Negra","d":"Medalla colgante y correa larga.","cat":"Carteras"},{"id":54,"b":"Ziôl","n":"Cartera de hombro","c":"Blanca","d":"Medalla colgante y correa larga.","cat":"Carteras"},{"id":55,"b":"Ziôl","n":"Cartera con hebillas","c":"Negra","d":"Ecocuero envejecido con correa larga.","cat":"Carteras"},{"id":56,"b":"Ziôl","n":"Bandolera con tapa","c":"Taupe","d":"Ecocuero granulado.","cat":"Bandoleras"},{"id":57,"b":"Ziôl","n":"Tote","c":"Negro","d":"Frente efecto croco y correa larga.","cat":"Totes"},{"id":58,"b":"Ziôl","n":"Tote","c":"Beige","d":"Ecocuero liso, amplio.","cat":"Totes"},{"id":59,"b":"Ziôl","n":"Bolso acolchado","c":"Coñac","d":"Correa ancha bicolor.","cat":"Bolsos"},{"id":60,"b":"Ziôl","n":"Bandolera puffer","c":"Taupe","d":"Nylon acolchado, correa de ecocuero.","cat":"Bandoleras"},{"id":61,"b":"Ziôl","n":"Bandolera","c":"Negra","d":"Tapa efecto serpiente.","cat":"Bandoleras"},{"id":62,"b":"Ziôl","n":"Tote","c":"Crema","d":"Costuras decorativas y borla.","cat":"Totes"},{"id":63,"b":"Ziôl","n":"Tote","c":"Café","d":"Costuras decorativas y borla.","cat":"Totes"},{"id":64,"b":"Ziôl","n":"Cartera de hombro acolchada","c":"Negra","d":"Asas de cadena entrelazada.","cat":"Carteras"},{"id":65,"b":"Ziôl","n":"Tote acolchado","c":"Camel","d":"Asas de cadena entrelazada.","cat":"Totes"},{"id":66,"b":"Ziôl","n":"Tote acolchado","c":"Burdeo","d":"Herrajes dorados y correa larga.","cat":"Totes"},{"id":67,"b":"Ziôl","n":"Tote","c":"Negro","d":"Asas con detalle metálico dorado.","cat":"Totes"},{"id":68,"b":"Ziôl","n":"Cartera con tapa","c":"Rosa","d":"Ecocuero granulado, correa larga.","cat":"Carteras"},{"id":69,"b":"Ziôl","n":"Mochila","c":"Negra","d":"Bolsillo frontal y cierres laterales.","cat":"Mochilas"},{"id":70,"b":"Ziôl","n":"Mochila","c":"Negra","d":"Bolsillo frontal con placa de marca.","cat":"Mochilas"},{"id":71,"b":"Ziôl","n":"Mochila multibolsillos","c":"Negra","d":"Convertible, con correa de tela.","cat":"Mochilas"},{"id":72,"b":"Ziôl","n":"Mochila convertible","c":"Negra","d":"Ecocuero granulado, se usa también como bolso.","cat":"Mochilas"},{"id":73,"b":"Ziôl","n":"Mochila con tapa","c":"Negra","d":"Bolsillo frontal con cierre.","cat":"Mochilas"},{"id":74,"b":"Ziôl","n":"Mochila","c":"Negra","d":"Detalle de tachas doradas.","cat":"Mochilas"},{"id":75,"b":"Ziôl","n":"Mochila redonda","c":"Crema","d":"Ecocuero suave con detalles negros.","cat":"Mochilas"},{"id":76,"b":"Ziôl","n":"Mochila con bolsillos","c":"Crema","d":"Dos bolsillos frontales y colgante.","cat":"Mochilas"},{"id":77,"b":"Ziôl","n":"Mochila","c":"Rosa","d":"Convertible, con correa ancha.","cat":"Mochilas"},{"id":78,"b":"Ziôl","n":"Mochila acolchada","c":"Blanca","d":"Detalle de cadena plateada.","cat":"Mochilas"},{"id":79,"b":"Ziôl","n":"Mochila acolchada","c":"Beige","d":"Nylon acolchado con detalles negros.","cat":"Mochilas"},{"id":80,"b":"Ziôl","n":"Mochila de nylon","c":"Verde oliva","d":"Convertible, con correa ancha.","cat":"Mochilas"},{"id":81,"b":"Ziôl","n":"Mochila de nylon","c":"Gris perla","d":"Tira frontal con hebilla.","cat":"Mochilas"},{"id":82,"b":"Ziôl","n":"Billetera croco","c":"Burdeo","d":"Placa metálica con logo.","cat":"Billeteras"},{"id":83,"b":"Ziôl","n":"Billetera croco","c":"Negra","d":"Placa metálica con logo.","cat":"Billeteras"},{"id":84,"b":"Ziôl","n":"Billetera croco","c":"Negra","d":"Formato compacto.","cat":"Billeteras"},{"id":85,"b":"Ziôl","n":"Billetera charol","c":"Roja","d":"Efecto croco brillante, compacta.","cat":"Billeteras"},{"id":86,"b":"Bubba","n":"Mochila puffer","c":"Negra","d":"Nylon brillante acolchado.","cat":"Mochilas"},{"id":87,"b":"Bubba","n":"Bandolera puffer","c":"Negra","d":"Correa ancha con logo.","cat":"Bandoleras"},{"id":88,"b":"Bubba","n":"Bandolera puffer","c":"Negra","d":"Nylon brillante, correa con logo.","cat":"Bandoleras"},{"id":89,"b":"Bubba","n":"Billetera acolchada","c":"Negra","d":"Formato compacto.","cat":"Billeteras"},{"id":90,"b":"Bubba","n":"Tote","c":"Verde","d":"Nylon con colgante de letra B.","cat":"Totes"},{"id":91,"b":"Bubba","n":"Tote","c":"Animal print","d":"Estampado leopardo con asas negras.","cat":"Totes"},{"id":92,"b":"Trinus","n":"Bolso","c":"Turquesa","d":"Nylon con bolsillos y correa larga.","cat":"Bolsos"},{"id":93,"b":"Everlast","n":"Mochila","c":"Negra","d":"Mochila deportiva con bolsillo frontal.","cat":"Mochilas"},{"id":94,"b":"Otras marcas","n":"Bandolera acolchada","c":"Burdeo","d":"Asa trenzada y correa ancha.","cat":"Bandoleras"},{"id":95,"b":"Otras marcas","n":"Tote de nylon","c":"Burdeo","d":"Detalles de ecocuero y cierre frontal.","cat":"Totes"},{"id":96,"b":"Otras marcas","n":"Mochila de nylon","c":"Gris verdoso","d":"Herrajes dorados, convertible.","cat":"Mochilas"},{"id":97,"b":"Otras marcas","n":"Media luna acolchada","c":"Negra","d":"Nylon acolchado con asa anudada.","cat":"Bandoleras"},{"id":98,"b":"Otras marcas","n":"Cartera de gamuza","c":"Negra","d":"Asa de cadena dorada.","cat":"Carteras"},{"id":99,"b":"Otras marcas","n":"Bandolera con tapa","c":"Negra","d":"Gamuza con detalle efecto serpiente.","cat":"Bandoleras"},{"id":100,"b":"Otras marcas","n":"Cartera con tapa","c":"Crema","d":"Cierre dorado y correa larga.","cat":"Carteras"},{"id":101,"b":"Otras marcas","n":"Cartera con tachas","c":"Beige","d":"Tachas metálicas y flecos laterales.","cat":"Carteras"},{"id":102,"b":"Otras marcas","n":"Bandolera","c":"Negra","d":"Relieve floral y bolsillo con cierre.","cat":"Bandoleras"},{"id":103,"b":"Otras marcas","n":"Clutch trenzado","c":"Negro","d":"Con cadena para colgar.","cat":"Carteras"},{"id":104,"b":"Otras marcas","n":"Mini mochila de nylon","c":"Negra","d":"Bolsillo frontal y correa incluida.","cat":"Mochilas"}]
+;
+{
+const WA='56948769698',CATS=['Carteras','Bandoleras','Totes','Bolsos','Mochilas','Billeteras'];
+const TREND=[17,4,38,49,2,92,66,76,12,99,87,42];
+const $=s=>document.querySelector(s),byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const num=id=>String(id).padStart(2,'0');
+const title=p=>`${p.n} · ${p.c}`;
+const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const waOne=p=>wa(`¡Hola! Me interesa comprar esta ${p.cat==='Billeteras'?'billetera':'pieza'}:\n• ${p.b} — ${title(p)} (N° ${num(p.id)} del catálogo)\n¿Me cuentas precio y disponibilidad? 😊`);
+const waAsk=p=>wa(`¡Hola! Vi que la ${p.b} — ${title(p)} (N° ${num(p.id)}) está agotada. ¿Me avisas si vuelve a llegar?`);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let cart=load('mira-cart',{}),fav=new Set(load('mira-fav',[])),st={cat:'Todo',brand:'Todas',q:''},tab='bag';
+const heart='<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)};
+
+$('#fab').href=wa('¡Hola! Vi la tienda Mira Carteras y quiero hacer una consulta.');
+$('#waVisit').href=wa('¡Hola! Quiero ir a ver las carteras a Avenida El Peral 277. ¿Qué día y hora les acomoda?');
+
+/* nav + chips */
+const count=c=>c==='Todo'?P.length:P.filter(p=>p.cat===c).length;
+$('#nav').innerHTML=['En tendencia',...CATS].map(c=>`<button data-nav="${c}">${c}</button>`).join('');
+const drawChips=()=>{
+  $('#chips').innerHTML=['Todo',...CATS].map(c=>`<button class="chip${st.cat===c?' on':''}" role="tab" aria-selected="${st.cat===c}" data-cat="${c}">${c}<span>${count(c)}</span></button>`).join('');
+  const brands=['Todas',...new Set(P.map(p=>p.b))];
+  $('#brands').innerHTML='Marca:'+brands.map(b=>`<button class="${st.brand===b?'on':''}" data-brand="${esc(b)}">${esc(b)}</button>`).join('');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.nav===st.cat));
+};
+const S={};const isSold=id=>!!(S[id]&&S[id].agotado);
+const priceTx=id=>{const v=S[id]&&S[id].precio;return Number.isFinite(v)&&v>0?'$'+v.toLocaleString('es-CL'):''};
+const priceLine=id=>isSold(id)?'Agotada · pregunta si vuelve':(priceTx(id)?priceTx(id)+' · consulta por WhatsApp':'Precio por WhatsApp');
+const admBox=p=>`<div class="adm"><label class="sw">Marcar como agotada<input type="checkbox" data-sold="${p.id}" ${isSold(p.id)?'checked':''}></label><label class="pr">Precio $<input inputmode="numeric" placeholder="Ej: 24990" data-price="${p.id}" value="${S[p.id]&&S[p.id].precio?S[p.id].precio:''}"></label><small>Se guarda solo y lo ven todas al instante.</small></div>`;
+const card=p=>`<article class="card${isSold(p.id)?' sold':''}">
+  <div class="ph" data-view="${p.id}"><img src="img/${String(p.id).padStart(3,'0')}.jpg" alt="${esc(p.b+' '+title(p))}" loading="lazy">${isSold(p.id)?'<span class="soldtag">Agotada</span>':''}
+  <button class="heart${fav.has(p.id)?' on':''}" data-fav="${p.id}" aria-label="Guardar en favoritas">${heart}</button>
+  <button class="quick" data-view="${p.id}">Vista rápida</button></div>
+  <div class="meta"><small>${esc(p.b)} · N° ${num(p.id)}</small><h4>${esc(title(p))}</h4><p>${esc(p.d)}</p><span class="price">${esc(priceLine(p.id))}</span>
+  <div class="acts"><button class="btn ghost" data-add="${p.id}" ${isSold(p.id)?'disabled':''}>Agregar a la bolsa</button>${isSold(p.id)?`<a class="btn ghost" href="${waAsk(p)}" target="_blank" rel="noopener">Avisarme</a>`:`<a class="btn" href="${waOne(p)}" target="_blank" rel="noopener">Comprar</a>`}</div>${admBox(p)}</div></article>`;
+const drawShop=()=>{
+  const q=st.q.trim().toLowerCase();
+  const list=P.filter(p=>(st.brand==='Todas'||p.b===st.brand)&&(!q||`${p.b} ${p.n} ${p.c} ${p.d} ${p.cat}`.toLowerCase().includes(q)));
+  const cats=st.cat==='Todo'?CATS:[st.cat];
+  const html=cats.map(c=>{const it=list.filter(p=>p.cat===c);return it.length?`<div class="shelf"><div class="shelf-h"><h3>${c}</h3><span>${it.length} ${it.length===1?'modelo':'modelos'}</span></div><div class="grid">${it.map(card).join('')}</div></div>`:''}).join('');
+  $('#shelves').innerHTML=html||'<p class="empty">No encontramos modelos con ese filtro. Prueba con otra marca o color.</p>';
+};
+const draw=()=>{drawChips();drawShop()};
+
+/* carousel */
+const rail=$('#rail');
+const drawRail=()=>{rail.innerHTML=TREND.map((id,i)=>{const p=byId[id];return `<div class="slide${isSold(id)?' sold':''}"><div class="ph" data-view="${id}"><img src="img/${String(id).padStart(3,'0')}.jpg" alt="${esc(p.b+' '+title(p))}" loading="${i<4?'eager':'lazy'}"><span class="tag">Tendencia</span>${isSold(id)?'<span class="soldtag">Agotada</span>':''}</div><small>${esc(p.b)}${priceTx(id)&&!isSold(id)?' · '+priceTx(id):''}</small><h3>${esc(title(p))}</h3><div class="row"><button class="btn ghost" data-add="${id}" ${isSold(id)?'disabled':''}>Agregar</button>${isSold(id)?`<a class="btn ghost" href="${waAsk(p)}" target="_blank" rel="noopener">Avisarme</a>`:`<a class="btn" href="${waOne(p)}" target="_blank" rel="noopener">Comprar</a>`}</div></div>`}).join('')};drawRail();
+const step=()=>rail.children[0].getBoundingClientRect().width+16;
+const pages=()=>Math.max(1,Math.ceil((rail.scrollWidth-rail.clientWidth)/step())+1);
+const drawDots=()=>{const n=pages(),cur=Math.round(rail.scrollLeft/step());$('#dots').innerHTML=Array.from({length:n},(_,i)=>`<i class="${i===Math.min(cur,n-1)?'on':''}"></i>`).join('')};
+const go=d=>{const end=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-4;if(d>0&&end)rail.scrollTo({left:0,behavior:'smooth'});else rail.scrollBy({left:d*step(),behavior:'smooth'})};
+$('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+rail.addEventListener('scroll',()=>requestAnimationFrame(drawDots),{passive:true});
+const railRO=new ResizeObserver(drawDots);railRO.observe(rail);
+let hover=false;rail.addEventListener('pointerenter',()=>hover=true);rail.addEventListener('pointerleave',()=>hover=false);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!hover&&!document.hidden)go(1)},5000);
+
+/* cart & favs */
+const nItems=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const sync=()=>{save('mira-cart',cart);save('mira-fav',[...fav]);$('#cartN').textContent=nItems()||'';$('#favN').textContent=fav.size||'';drawDrawer()};
+const add=id=>{if(isSold(id)){toast('Esta cartera está agotada');return}cart[id]=(cart[id]||0)+1;sync();toast('Agregada a tu bolsa ✓')};
+const waAllText=()=>{const nm=$('#nm').value.trim();let ids=Object.keys(cart).map(Number);
+  const ids0=ids;ids=ids0.filter(i=>!isSold(i));
+  let t=`¡Hola!${nm?' Soy '+nm+'.':''} Quiero comprar estos productos de Mira Carteras:\n`;
+  CATS.forEach(c=>{const g=ids.filter(i=>byId[i].cat===c);if(g.length){t+=`\n${c}:\n`+g.map(i=>{const p=byId[i];return `• ${p.b} — ${title(p)} (N° ${num(i)})${cart[i]>1?' x'+cart[i]:''}`}).join('\n')+'\n'}});
+  return t+'\n¿Me confirmas precio y disponibilidad? Pago con débito o crédito 😊'};
+const line=(p,inBag)=>`<div class="line"><img src="img/${String(p.id).padStart(3,'0')}.jpg" alt=""><div><small>${esc(p.b)} · N° ${num(p.id)}${isSold(p.id)?' · <b style="color:var(--rose)">Agotada</b>':(priceTx(p.id)?' · '+priceTx(p.id):'')}</small><h4>${esc(title(p))}</h4>
+  <div class="lact">${inBag?`<div class="qty"><button data-dec="${p.id}" aria-label="Quitar uno">−</button><span>${cart[p.id]}</span><button data-inc="${p.id}" aria-label="Agregar uno">+</button></div><button class="mini" data-rm="${p.id}">Quitar</button>`:`<button class="mini" data-add="${p.id}">Agregar a la bolsa</button><button class="mini" data-fav="${p.id}">Quitar</button>`}
+  <a class="mini wa" href="${waOne(p)}" target="_blank" rel="noopener">Comprar solo esta</a></div></div></div>`;
+const drawDrawer=()=>{
+  const ids=tab==='bag'?Object.keys(cart).map(Number):[...fav];
+  $('#tBag').classList.toggle('on',tab==='bag');$('#tFav').classList.toggle('on',tab!=='bag');
+  $('#tBag').textContent=`Bolsa (${nItems()})`;$('#tFav').textContent=`Favoritas (${fav.size})`;
+  $('#drF').style.display=tab==='bag'&&ids.length?'grid':'none';
+  $('#drB').innerHTML=ids.length?CATS.map(c=>{const g=ids.filter(i=>byId[i]&&byId[i].cat===c);return g.length?`<div class="grp"><h6>${c} · ${g.length}</h6>${g.map(i=>line(byId[i],tab==='bag')).join('')}</div>`:''}).join('')
+    :`<p class="empty">${tab==='bag'?'Tu bolsa está vacía.<br>Agrega tus favoritas desde la tienda.':'Aún no guardas favoritas.<br>Toca el corazón en cualquier cartera.'}</p>`;
+  $('#waAll').href=wa(waAllText());
+};
+$('#nm').addEventListener('input',()=>$('#waAll').href=wa(waAllText()));
+const openDr=t=>{tab=t;drawDrawer();$('#drawer').classList.add('on');$('#veil').classList.add('on')};
+const closeAll=()=>{$('#drawer').classList.remove('on');$('#modal').classList.remove('on');$('#veil').classList.remove('on')};
+$('#bCart').onclick=()=>openDr('bag');$('#bFav').onclick=()=>openDr('fav');
+$('#tBag').onclick=()=>{tab='bag';drawDrawer()};$('#tFav').onclick=()=>{tab='fav';drawDrawer()};
+$('#drX').onclick=closeAll;$('#veil').onclick=closeAll;
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeAll()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+
+/* quick view */
+const view=id=>{const p=byId[id];$('#mbox').innerHTML=`<img src="img/${String(id).padStart(3,'0')}.jpg" alt="${esc(p.b+' '+title(p))}"><div class="mtx"><small style="color:var(--mute)">${esc(p.b)} · ${esc(p.cat)} · N° ${num(id)}</small><h3>${esc(p.n)} <i>${esc(p.c)}</i></h3><p>${esc(p.d)}</p><p style="color:var(--rose)">${esc(priceLine(id))}</p><p style="color:var(--mute);font-size:14px">Nueva y con etiqueta. Precio y disponibilidad por WhatsApp. Pago con débito o crédito (Mercado Pago). También puedes verla en Avenida El Peral 277, San Sebastián.</p><button class="btn ghost" data-add="${id}" ${isSold(id)?'disabled':''}>Agregar a la bolsa</button><a class="btn wa" href="${isSold(id)?waAsk(p):waOne(p)}" target="_blank" rel="noopener">Comprar por WhatsApp</a><button class="mini" data-fav="${id}">${fav.has(id)?'♥ En tus favoritas':'♡ Guardar en favoritas'}</button></div><button class="x" data-close aria-label="Cerrar">×</button>`;
+  $('#modal').classList.add('on');$('#veil').classList.add('on')};
+
+/* delegation */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-add],[data-fav],[data-view],[data-inc],[data-dec],[data-rm],[data-cat],[data-brand],[data-nav],[data-close]');if(!t)return;
+  const d=t.dataset;
+  if(d.fav){e.stopPropagation();const id=+d.fav;fav.has(id)?fav.delete(id):(fav.add(id),toast('Guardada en favoritas ♥'));sync();
+    document.querySelectorAll(`.heart[data-fav="${id}"]`).forEach(h=>h.classList.toggle('on',fav.has(id)));
+    if($('#modal').classList.contains('on')&&t.closest('#mbox'))view(id);return}
+  if(d.add){add(+d.add);return}
+  if(d.view){view(+d.view);return}
+  if(d.inc){cart[d.inc]++;sync();return}
+  if(d.dec){if(--cart[d.dec]<=0)delete cart[d.dec];sync();return}
+  if(d.rm){delete cart[d.rm];sync();return}
+  if(d.close!==undefined){closeAll();return}
+  if(d.cat){st.cat=d.cat;draw();return}
+  if(d.brand){st.brand=d.brand;draw();return}
+  if(d.nav){if(d.nav==='En tendencia'){$('#tendencia').scrollIntoView({behavior:'smooth'});return}st.cat=d.nav;draw();$('#tienda').scrollIntoView({behavior:'smooth'})}
+});
+$('#bSearch').onclick=()=>{$('#srch').classList.toggle('on');if($('#srch').classList.contains('on'))$('#q').focus()};
+$('#q').addEventListener('input',e=>{st.q=e.target.value;if(st.q&&st.cat!=='Todo'){st.cat='Todo';drawChips()}drawShop();if(st.q)$('#tienda').scrollIntoView({block:'start'})});
+
+/* view toggle: default PC */
+const setView=ph=>{document.body.classList.toggle('phone',ph);$('#vPc').classList.toggle('on',!ph);$('#vPh').classList.toggle('on',ph);$('#vPc').setAttribute('aria-pressed',!ph);$('#vPh').setAttribute('aria-pressed',ph);save('mira-view',ph?'phone':'pc');requestAnimationFrame(drawDots)};
+$('#vPc').onclick=()=>setView(false);$('#vPh').onclick=()=>{setView(true);window.scrollTo({top:0})};
+setView(load('mira-view','pc')==='phone');
+
+draw();sync();
+
+/* datos compartidos: agotados y precios (solo administradoras editan) */
+const redraw=()=>{drawShop();drawRail();drawDots();drawDrawer()};
+let db=null,canEdit=false;const pend={};
+(async()=>{
+  try{db=await claude.use('db')}catch(e){db=null}
+  if(!db)return;
+  db.collection('productos').onSnapshot(snap=>{
+    for(const k in S)delete S[k];
+    snap.docs.forEach(d=>{S[d.id]=d.data()});
+    if(!document.querySelector('.adm input:focus'))redraw();
+  },()=>{});
+  try{const u=await claude.use('user');canEdit=!!(u&&((await u.isOwner())||(await u.canEdit())))}catch(e){canEdit=false}
+  if(canEdit)$('#abar').hidden=false;
+})();
+const msg=t=>{$('#aMsg').textContent=t};
+$('#bEdit').onclick=()=>{const on=document.body.classList.toggle('editing');$('#bEdit').textContent=on?'Terminar de editar':'Editar productos';msg(on?'Toca "Marcar como agotada" o escribe el precio en cada cartera.':'')};
+const saveP=async(id,data)=>{
+  if(!db||!canEdit)return;
+  pend[id]=(pend[id]||Promise.resolve()).then(async()=>{
+    try{const ref=db.collection('productos').doc(String(id));const cur=await ref.get();
+      const base=cur.exists?{...cur.data()}:{};await ref.set({...base,...data});toast('Guardado ✓')}
+    catch(e){toast('No se pudo guardar. Revisa tu conexión.')}
+  });
+};
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.sold){const id=+t.dataset.sold;S[id]={...(S[id]||{}),agotado:t.checked};saveP(id,{agotado:t.checked});redraw()}
+  if(t.dataset.price){const id=+t.dataset.price;const v=parseInt(t.value.replace(/\D/g,''),10);const precio=Number.isFinite(v)&&v>0?v:null;S[id]={...(S[id]||{}),precio};saveP(id,{precio});redraw()}
+});
+}
+</script>
+</body>
+</html>
