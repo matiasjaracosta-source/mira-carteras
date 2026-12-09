@@ -8,4 +8,4 @@ Tienda online de Mira Carteras: carteras, bandoleras, totes, mochilas y billeter
 
 Para publicarla gratis: Settings → Pages → Branch `main` → Save.
 
-Nota: el modo administradora (marcar agotadas y poner precios) funciona en la versión publicada en Claude. En GitHub Pages la tienda se ve y vende igual, pero sin ese panel.
+Precios, códigos y stock vienen de la planilla "Mira Carteras – Stock y Ventas" en Google Drive (pestaña Web, publicada como CSV). Mientras la pestaña no esté publicada, la página usa los datos cargados el 8 de diciembre de 2026.

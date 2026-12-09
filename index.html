@@ -72,7 +72,7 @@ body.phone .app{max-width:400px;box-shadow:0 0 0 1px var(--line),0 30px 80px -30
       <button class="ico" id="bCart" aria-label="Bolsa"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="cnt" id="cartN"></span></button>
     </div>
   </div>
-  <div class="abar" id="abar" hidden><span>Hola, estás en <b>modo administradora</b>.</span><button class="btn" id="bEdit">Editar productos</button><span id="aMsg"></span></div>
+  
   <div class="srch" id="srch"><input id="q" type="search" placeholder="Busca por color, marca o tipo: burdeo, croco, mochila…" aria-label="Buscar productos"></div>
 </header>
 
@@ -318,6 +318,7 @@ body.editing .adm{display:grid}
   <div class="tabs"><button id="tBag" class="on">Bolsa</button><button id="tFav">Favoritas</button></div>
   <div class="dr-b" id="drB"></div>
   <div class="dr-f" id="drF">
+    <div id="tot" style="display:flex;justify-content:space-between;font-size:15px"></div>
     <input id="nm" placeholder="Tu nombre (opcional)" aria-label="Tu nombre">
     <a class="btn wa" id="waAll" href="#" target="_blank" rel="noopener">Comprar todo por WhatsApp</a>
     <p>Te respondemos con precio y disponibilidad. Pagas con débito o crédito en nuestra máquina Mercado Pago.</p>
@@ -333,11 +334,11 @@ const WA='56948769698',CATS=['Carteras','Bandoleras','Totes','Bolsos','Mochilas'
 const TREND=[17,4,38,49,2,92,66,76,12,99,87,42];
 const $=s=>document.querySelector(s),byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const num=id=>String(id+1);
+const num=id=>S[id]&&S[id].c?String(S[id].c):'';const ref=id=>num(id)?'Cód. '+num(id):'Catálogo pág. '+(id+1);const refWa=id=>num(id)?'código '+num(id):'foto pág. '+(id+1)+' del catálogo';
 const title=p=>`${p.n} · ${p.c}`;
 const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
-const waOne=p=>wa(`¡Hola! Me interesa comprar esta ${p.cat==='Billeteras'?'billetera':'pieza'}:\n• ${p.b} — ${title(p)} (código ${num(p.id)})\n¿Me cuentas precio y disponibilidad? 😊`);
-const waAsk=p=>wa(`¡Hola! Vi que la ${p.b} — ${title(p)} (código ${num(p.id)}) aparece ${soldWord(p.id).toLowerCase()}. ¿Me avisas si vuelve a estar disponible?`);
+const waOne=p=>wa(`¡Hola! Me interesa comprar esta ${p.cat==='Billeteras'?'billetera':'pieza'}:\n• ${p.b} — ${title(p)} (${refWa(p.id)})\n¿Me confirmas disponibilidad? 😊`);
+const waAsk=p=>wa(`¡Hola! Vi que la ${p.b} — ${title(p)} (${refWa(p.id)}) aparece ${soldWord(p.id).toLowerCase()}. ¿Me avisas si vuelve a estar disponible?`);
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let cart=load('mira-cart',{}),fav=new Set(load('mira-fav',[])),st={cat:'Todo',brand:'Todas',q:''},tab='bag';
@@ -356,16 +357,16 @@ const drawChips=()=>{
   $('#brands').innerHTML='Marca:'+brands.map(b=>`<button class="${st.brand===b?'on':''}" data-brand="${esc(b)}">${esc(b)}</button>`).join('');
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.nav===st.cat));
 };
-const S={};const isSold=id=>!!(S[id]&&S[id].agotado);const soldWord=id=>S[id]&&S[id].reservado?'Reservada':'Agotada';
-const priceTx=id=>{const v=S[id]&&S[id].precio;return Number.isFinite(v)&&v>0?'$'+v.toLocaleString('es-CL'):''};
-const priceLine=id=>isSold(id)?soldWord(id)+' · pregunta por WhatsApp':(priceTx(id)?priceTx(id)+' · consulta por WhatsApp':'Precio por WhatsApp');
-const admBox=p=>`<div class="adm"><label class="sw">Marcar como agotada<input type="checkbox" data-sold="${p.id}" ${isSold(p.id)?'checked':''}></label><label class="pr">Precio $<input inputmode="numeric" placeholder="Ej: 24990" data-price="${p.id}" value="${S[p.id]&&S[p.id].precio?S[p.id].precio:''}"></label><small>Se guarda solo y lo ven todas al instante.</small></div>`;
+const BASE={"4":{"c":28,"p":30990,"d":4},"16":{"c":117,"p":20990,"d":1},"23":{"c":84,"p":21990,"d":1},"24":{"c":30,"p":19990,"d":2},"25":{"c":30,"p":19990,"d":2},"30":{"c":107,"p":10990,"d":1},"31":{"c":109,"p":12990,"d":1},"32":{"c":113,"p":11990,"d":1},"36":{"c":130,"p":12990,"d":1},"37":{"c":80,"p":32990,"d":2},"40":{"c":10,"p":21990,"d":5},"43":{"c":18,"p":19990,"d":1},"44":{"c":21,"p":25990,"d":1},"48":{"c":37,"p":23990,"d":4},"49":{"c":37,"p":23990,"d":4},"50":{"c":37,"p":23990,"d":4},"51":{"c":86,"p":20990,"d":1},"62":{"c":93,"p":20990,"d":2},"63":{"c":93,"p":20990,"d":2},"77":{"c":58,"p":20990,"d":5},"80":{"c":58,"p":20990,"d":5},"82":{"c":110,"p":10990,"d":2},"83":{"c":110,"p":10990,"d":2},"87":{"c":1,"p":25990,"d":1},"89":{"c":5,"p":27990,"d":2},"90":{"c":7,"p":15990,"d":2},"91":{"c":3,"p":38990,"d":1},"92":{"c":4,"p":38990,"d":1},"93":{"c":36,"p":25990,"d":1},"94":{"c":6,"p":18990,"d":1},"96":{"c":65,"p":23990,"d":1},"98":{"c":35,"p":20990,"d":1},"103":{"c":46,"p":19990,"d":1}};
+const S=Object.assign({},BASE);const isSold=id=>!!(S[id]&&S[id].c&&S[id].d!==null&&S[id].d<=0);const isLast=id=>!!(S[id]&&S[id].c&&S[id].d===1);const soldWord=()=>'Agotada';
+const priceTx=id=>{const v=S[id]&&S[id].p;return Number.isFinite(v)&&v>0?'$'+v.toLocaleString('es-CL'):''};
+const priceLine=id=>isSold(id)?'Agotada · pregunta si vuelve':(priceTx(id)?priceTx(id)+(isLast(id)?' · Última unidad':''):'Precio por WhatsApp');
 const card=p=>`<article class="card${isSold(p.id)?' sold':''}">
-  <div class="ph" data-view="${p.id}"><img src="img/${String(p.id).padStart(3,'0')}.jpg" alt="${esc(p.b+' '+title(p))}" loading="lazy">${isSold(p.id)?'<span class="soldtag">'+soldWord(p.id)+'</span>':''}
+  <div class="ph" data-view="${p.id}"><img src="img/${String(p.id).padStart(3,'0')}.jpg" alt="${esc(p.b+' '+title(p))}" loading="lazy">${isSold(p.id)?'<span class="soldtag">'+soldWord(p.id)+'</span>':''}${isLast(p.id)?'<span class="tag">Última unidad</span>':''}
   <button class="heart${fav.has(p.id)?' on':''}" data-fav="${p.id}" aria-label="Guardar en favoritas">${heart}</button>
   <button class="quick" data-view="${p.id}">Vista rápida</button></div>
-  <div class="meta"><small>${esc(p.b)} · Cód. ${num(p.id)}</small><h4>${esc(title(p))}</h4><p>${esc(p.d)}</p><span class="price">${esc(priceLine(p.id))}</span>
-  <div class="acts"><button class="btn ghost" data-add="${p.id}" ${isSold(p.id)?'disabled':''}>Agregar a la bolsa</button>${isSold(p.id)?`<a class="btn ghost" href="${waAsk(p)}" target="_blank" rel="noopener">Avisarme</a>`:`<a class="btn" href="${waOne(p)}" target="_blank" rel="noopener">Comprar</a>`}</div>${admBox(p)}</div></article>`;
+  <div class="meta"><small>${esc(p.b)} · ${ref(p.id)}</small><h4>${esc(title(p))}</h4><p>${esc(p.d)}</p><span class="price">${esc(priceLine(p.id))}</span>
+  <div class="acts"><button class="btn ghost" data-add="${p.id}" ${isSold(p.id)?'disabled':''}>Agregar a la bolsa</button>${isSold(p.id)?`<a class="btn ghost" href="${waAsk(p)}" target="_blank" rel="noopener">Avisarme</a>`:`<a class="btn" href="${waOne(p)}" target="_blank" rel="noopener">Comprar</a>`}</div></div></article>`;
 const drawShop=()=>{
   const q=st.q.trim().toLowerCase();
   const list=P.filter(p=>(st.brand==='Todas'||p.b===st.brand)&&(!q||`${p.b} ${p.n} ${p.c} ${p.d} ${p.cat}`.toLowerCase().includes(q)));
@@ -396,9 +397,9 @@ const add=id=>{if(isSold(id)){toast('Esta cartera está agotada');return}cart[id
 const waAllText=()=>{const nm=$('#nm').value.trim();let ids=Object.keys(cart).map(Number);
   const ids0=ids;ids=ids0.filter(i=>!isSold(i));
   let t=`¡Hola!${nm?' Soy '+nm+'.':''} Quiero comprar estos productos de Mira Carteras:\n`;
-  CATS.forEach(c=>{const g=ids.filter(i=>byId[i].cat===c);if(g.length){t+=`\n${c}:\n`+g.map(i=>{const p=byId[i];return `• ${p.b} — ${title(p)} (código ${num(i)})${cart[i]>1?' x'+cart[i]:''}`}).join('\n')+'\n'}});
-  return t+'\n¿Me confirmas precio y disponibilidad? Pago con débito o crédito 😊'};
-const line=(p,inBag)=>`<div class="line"><img src="img/${String(p.id).padStart(3,'0')}.jpg" alt=""><div><small>${esc(p.b)} · Cód. ${num(p.id)}${isSold(p.id)?' · <b style="color:var(--rose)">Agotada</b>':(priceTx(p.id)?' · '+priceTx(p.id):'')}</small><h4>${esc(title(p))}</h4>
+  CATS.forEach(c=>{const g=ids.filter(i=>byId[i].cat===c);if(g.length){t+=`\n${c}:\n`+g.map(i=>{const p=byId[i];return `• ${p.b} — ${title(p)} (${refWa(i)})${cart[i]>1?' x'+cart[i]:''}`}).join('\n')+'\n'}});
+  return t+'\n¿Me confirmas disponibilidad? Pago con débito o crédito 😊'};
+const line=(p,inBag)=>`<div class="line"><img src="img/${String(p.id).padStart(3,'0')}.jpg" alt=""><div><small>${esc(p.b)} · ${ref(p.id)}${isSold(p.id)?' · <b style="color:var(--rose)">Agotada</b>':(priceTx(p.id)?' · '+priceTx(p.id):'')}</small><h4>${esc(title(p))}</h4>
   <div class="lact">${inBag?`<div class="qty"><button data-dec="${p.id}" aria-label="Quitar uno">−</button><span>${cart[p.id]}</span><button data-inc="${p.id}" aria-label="Agregar uno">+</button></div><button class="mini" data-rm="${p.id}">Quitar</button>`:`<button class="mini" data-add="${p.id}">Agregar a la bolsa</button><button class="mini" data-fav="${p.id}">Quitar</button>`}
   <a class="mini wa" href="${waOne(p)}" target="_blank" rel="noopener">Comprar solo esta</a></div></div></div>`;
 const drawDrawer=()=>{
@@ -409,6 +410,8 @@ const drawDrawer=()=>{
   $('#drB').innerHTML=ids.length?CATS.map(c=>{const g=ids.filter(i=>byId[i]&&byId[i].cat===c);return g.length?`<div class="grp"><h6>${c} · ${g.length}</h6>${g.map(i=>line(byId[i],tab==='bag')).join('')}</div>`:''}).join('')
     :`<p class="empty">${tab==='bag'?'Tu bolsa está vacía.<br>Agrega tus favoritas desde la tienda.':'Aún no guardas favoritas.<br>Toca el corazón en cualquier cartera.'}</p>`;
   $('#waAll').href=wa(waAllText());
+  const live=Object.keys(cart).map(Number).filter(i=>!isSold(i));const sum=live.reduce((a,i)=>a+((S[i]&&S[i].p)||0)*cart[i],0);const miss=live.some(i=>!(S[i]&&S[i].p));
+  $('#tot').innerHTML=sum?`<span>Total referencial${miss?' (sin las que no tienen precio)':''}</span><b>$${sum.toLocaleString('es-CL')}</b>`:'';
 };
 $('#nm').addEventListener('input',()=>$('#waAll').href=wa(waAllText()));
 const openDr=t=>{tab=t;drawDrawer();$('#drawer').classList.add('on');$('#veil').classList.add('on')};
@@ -420,7 +423,7 @@ $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeAll()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 
 /* quick view */
-const view=id=>{const p=byId[id];$('#mbox').innerHTML=`<img src="img/${String(id).padStart(3,'0')}.jpg" alt="${esc(p.b+' '+title(p))}"><div class="mtx"><small style="color:var(--mute)">${esc(p.b)} · ${esc(p.cat)} · Cód. ${num(id)}</small><h3>${esc(p.n)} <i>${esc(p.c)}</i></h3><p>${esc(p.d)}</p><p style="color:var(--rose)">${esc(priceLine(id))}</p><p style="color:var(--mute);font-size:14px">Nueva y con etiqueta. Precio y disponibilidad por WhatsApp. Pago con débito o crédito (Mercado Pago). También puedes verla en Avenida El Peral 277, San Sebastián.</p><button class="btn ghost" data-add="${id}" ${isSold(id)?'disabled':''}>Agregar a la bolsa</button><a class="btn wa" href="${isSold(id)?waAsk(p):waOne(p)}" target="_blank" rel="noopener">Comprar por WhatsApp</a><button class="mini" data-fav="${id}">${fav.has(id)?'♥ En tus favoritas':'♡ Guardar en favoritas'}</button></div><button class="x" data-close aria-label="Cerrar">×</button>`;
+const view=id=>{const p=byId[id];$('#mbox').innerHTML=`<img src="img/${String(id).padStart(3,'0')}.jpg" alt="${esc(p.b+' '+title(p))}"><div class="mtx"><small style="color:var(--mute)">${esc(p.b)} · ${esc(p.cat)} · ${ref(id)}</small><h3>${esc(p.n)} <i>${esc(p.c)}</i></h3><p>${esc(p.d)}</p><p style="color:var(--rose)">${esc(priceLine(id))}</p><p style="color:var(--mute);font-size:14px">Nueva y con etiqueta. Precio y disponibilidad por WhatsApp. Pago con débito o crédito (Mercado Pago). También puedes verla en Avenida El Peral 277, San Sebastián.</p><button class="btn ghost" data-add="${id}" ${isSold(id)?'disabled':''}>Agregar a la bolsa</button><a class="btn wa" href="${isSold(id)?waAsk(p):waOne(p)}" target="_blank" rel="noopener">Comprar por WhatsApp</a><button class="mini" data-fav="${id}">${fav.has(id)?'♥ En tus favoritas':'♡ Guardar en favoritas'}</button></div><button class="x" data-close aria-label="Cerrar">×</button>`;
   $('#modal').classList.add('on');$('#veil').classList.add('on')};
 
 /* delegation */
@@ -451,57 +454,25 @@ setView(load('mira-view','pc')==='phone');
 draw();sync();
 
 const redraw=()=>{drawShop();drawRail();drawDots();drawDrawer()};
-/* planilla de Google: estado y precio de cada producto */
+/* planilla de Google (pestaña Web): código, precio y stock de cada foto */
 const SHEET_CSV='__SHEET_CSV__';
-let fromSheet=false;
 const parseCSV=t=>{const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
   if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
   else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);rows.push(r);r=[];f=''}else f+=c}
   if(f||r.length){r.push(f);rows.push(r)}return rows};
+const int=v=>{const n=parseInt(String(v??'').replace(/[^\d-]/g,''),10);return Number.isFinite(n)?n:null};
 const loadSheet=async()=>{
   if(!SHEET_CSV.startsWith('https://'))return;
-  try{const res=await fetch(SHEET_CSV+'&t='+Date.now(),{cache:'no-store'});if(!res.ok)return;
+  try{const res=await fetch(SHEET_CSV+(SHEET_CSV.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});if(!res.ok)return;
     const rows=parseCSV(await res.text());const hd=rows.shift().map(x=>x.trim().toLowerCase());
-    const iN=hd.findIndex(x=>x.startsWith('c')&&x.includes('digo')||x.startsWith('n')),iE=hd.indexOf('estado'),iP=hd.findIndex(x=>x.startsWith('precio'));
-    if(iN<0||iE<0)return;
-    for(const k in S)delete S[k];
-    rows.forEach(r=>{const id=parseInt(r[iN],10)-1;if(!(id>0))return;const est=(r[iE]||'').trim().toLowerCase();
-      const pr=parseInt(String(r[iP]||'').replace(/\D/g,''),10);
-      S[id]={agotado:est==='agotado'||est==='reservado',reservado:est==='reservado',precio:Number.isFinite(pr)&&pr>0?pr:null}});
-    fromSheet=true;redraw();
+    const iG=hd.findIndex(x=>x.startsWith('p')&&x.includes('gina')),iC=hd.findIndex(x=>x.includes('digo')),iP=hd.findIndex(x=>x.startsWith('precio')),iD=hd.findIndex(x=>x.startsWith('disponible'));
+    if(iG<0||iC<0)return;
+    const fresh={};
+    rows.forEach(r=>{const pg=int(r[iG]);if(!pg)return;const c=int(r[iC]);fresh[pg-1]=c?{c,p:int(r[iP]),d:int(r[iD])}:{}});
+    for(const k in S)delete S[k];Object.assign(S,fresh);redraw();
   }catch(e){}
 };
 loadSheet();setInterval(()=>{if(!document.hidden)loadSheet()},60000);
-
-/* datos compartidos: agotados y precios (solo administradoras editan) */
-let db=null,canEdit=false;const pend={};
-(async()=>{
-  try{db=await claude.use('db')}catch(e){db=null}
-  if(!db)return;
-  db.collection('productos').onSnapshot(snap=>{
-    if(fromSheet)return;
-    for(const k in S)delete S[k];
-    snap.docs.forEach(d=>{S[d.id]=d.data()});
-    if(!document.querySelector('.adm input:focus'))redraw();
-  },()=>{});
-  try{const u=await claude.use('user');canEdit=!!(u&&((await u.isOwner())||(await u.canEdit())))}catch(e){canEdit=false}
-  if(canEdit)$('#abar').hidden=false;
-})();
-const msg=t=>{$('#aMsg').textContent=t};
-$('#bEdit').onclick=()=>{const on=document.body.classList.toggle('editing');$('#bEdit').textContent=on?'Terminar de editar':'Editar productos';msg(on?'Toca "Marcar como agotada" o escribe el precio en cada cartera.':'')};
-const saveP=async(id,data)=>{
-  if(!db||!canEdit)return;
-  pend[id]=(pend[id]||Promise.resolve()).then(async()=>{
-    try{const ref=db.collection('productos').doc(String(id));const cur=await ref.get();
-      const base=cur.exists?{...cur.data()}:{};await ref.set({...base,...data});toast('Guardado ✓')}
-    catch(e){toast('No se pudo guardar. Revisa tu conexión.')}
-  });
-};
-document.addEventListener('change',e=>{
-  const t=e.target;
-  if(t.dataset.sold){const id=+t.dataset.sold;S[id]={...(S[id]||{}),agotado:t.checked};saveP(id,{agotado:t.checked});redraw()}
-  if(t.dataset.price){const id=+t.dataset.price;const v=parseInt(t.value.replace(/\D/g,''),10);const precio=Number.isFinite(v)&&v>0?v:null;S[id]={...(S[id]||{}),precio};saveP(id,{precio});redraw()}
-});
 }
 </script>
 </body>
