@@ -13,7 +13,7 @@
    PICTURE: las fotos reales del catálogo, a sangre, en formato vertical.
    COLOUR and TYPE: blanco hueso, tinta casi negra, rosa empolvado como acento; Bodoni Moda para la marca y títulos, Jost para todo lo demás.
    LAYOUT: barra de anuncio, cabecera con categorías, vitrina, carrusel, estanterías por ítem, pago, visita, pie. */
-:root{color-scheme:light dark;--bg:light-dark(#fbf9f7,#161413);--ink:light-dark(#1c1a19,#f1ece8);--mute:light-dark(#77706b,#a9a19b);--line:light-dark(#e6e0db,#2e2a28);--card:light-dark(#f1ece7,#201d1b);--rose:light-dark(#b86f74,#e0a3a6);--rose2:light-dark(#f3e3e1,#3a2a2b);--wa:#1f8f55}
+:root{color-scheme:light dark;--bg:light-dark(#fcf8f5,#1e1a1b);--ink:light-dark(#3d3437,#f1e9e6);--mute:light-dark(#8a7e81,#b3a8a6);--line:light-dark(#ecdfdb,#342d2e);--card:light-dark(#f5ede8,#272223);--rose:light-dark(#b9838c,#e2b3b9);--rose2:light-dark(#f7e9e7,#30282a);--sage:light-dark(#e6ede3,#262c25);--powder:light-dark(#e8edf4,#242830);--sand:light-dark(#f4ece1,#2b2621);--acc:light-dark(#9b6872,#d9a5ad);--onacc:light-dark(#ffffff,#1e1a1b);--wa:#2e9e66}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.55 Jost,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
@@ -22,8 +22,8 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
 .band{padding:clamp(28px,4vw,64px) max(5cqi,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-.btn{min-height:44px;padding:0 20px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:400;font-size:14px;letter-spacing:.02em;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:opacity .2s}
-.btn:hover{opacity:.85}.btn.ghost{background:transparent;color:var(--ink)}.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.btn{min-height:46px;padding:0 24px;border:1px solid var(--acc);background:var(--acc);color:var(--onacc);border-radius:999px;font-weight:400;font-size:14px;letter-spacing:.02em;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:opacity .2s}
+.btn:hover{opacity:.85}.btn.ghost{background:transparent;color:var(--acc)}.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
 .app{container-type:inline-size;margin:0 auto;background:var(--bg);transition:max-width .35s ease}
 body.phone{background:light-dark(#e9e4df,#0d0c0c)}
 body.phone .app{max-width:400px;box-shadow:0 0 0 1px var(--line),0 30px 80px -30px rgba(0,0,0,.35);border-radius:28px;overflow:clip;margin:20px auto}
@@ -33,7 +33,7 @@ body.phone .app{max-width:400px;box-shadow:0 0 0 1px var(--line),0 30px 80px -30
 <body>
 <div class="app" id="app">
 <style>
-.ann{background:var(--ink);color:var(--bg);font-size:13px;text-align:center;padding:9px 16px}
+.ann{background:var(--rose2);color:var(--ink);font-size:13px;text-align:center;padding:9px 16px}
 .ann b{font-weight:500}
 .hd{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .hd .wrap{display:flex;align-items:center;gap:16px;padding:12px max(5cqi,16px);max-width:none}
@@ -46,11 +46,11 @@ body.phone .app{max-width:400px;box-shadow:0 0 0 1px var(--line),0 30px 80px -30
 .ico{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;position:relative;border-radius:50%}
 .ico:hover{background:var(--card)}
 .ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4}
-.cnt{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--rose);color:#fff;font-size:11px;font-weight:500;display:grid;place-items:center;padding:0 4px}
+.cnt{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--acc);color:#fff;font-size:11px;font-weight:500;display:grid;place-items:center;padding:0 4px}
 .cnt:empty{display:none}
 .view{position:fixed;left:20px;bottom:20px;z-index:40;display:flex;border:1px solid var(--line);border-radius:22px;padding:3px;background:var(--bg);box-shadow:0 8px 24px -12px rgba(0,0,0,.3)}
 .view button{border:0;background:none;height:36px;padding:0 12px;border-radius:18px;font-size:13px;display:flex;gap:6px;align-items:center}
-.view button.on{background:var(--ink);color:var(--bg)}
+.view button.on{background:var(--acc);color:var(--onacc)}
 .view svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5}
 .abar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:10px max(5cqi,16px);background:var(--rose2);font-size:14px}.abar[hidden]{display:none}.abar .btn{min-height:38px;font-size:13px}#aMsg{color:var(--mute);font-size:13px}
 .srch{display:none;padding:0 max(5cqi,16px) 12px}
@@ -77,49 +77,58 @@ body.phone .app{max-width:400px;box-shadow:0 0 0 1px var(--line),0 30px 80px -30
 </header>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,80px);padding:clamp(36px,6vw,96px) max(5cqi,16px);background:linear-gradient(180deg,var(--rose2),var(--bg));overflow:hidden}
-.hero .txt{max-width:560px}
-.hero .kick{font-family:"Bodoni Moda",serif;font-style:italic;color:var(--rose);font-size:20px;margin:0 0 18px}
-.hero h1{font-size:clamp(46px,6.4vw,92px);line-height:.98;letter-spacing:-.01em}
-.hero h1 i{font-style:italic;color:var(--rose)}
-.hero .lede{font-size:clamp(17px,1.4vw,19px);max-width:40ch;margin:24px 0 32px;color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(28px,5cqi,72px);padding:clamp(40px,6cqi,88px) max(5cqi,16px) clamp(36px,5cqi,72px);background:linear-gradient(180deg,var(--rose2) 0%,var(--bg) 100%)}
+.hero .txt{max-width:520px}
+.hero .kick{font-size:14px;color:var(--acc);margin:0 0 16px}
+.hero h1{font-size:clamp(42px,5.2cqi,72px);line-height:1.02}
+.hero h1 i{font-style:italic;color:var(--acc)}
+.hero .lede{font-size:clamp(16px,1.3cqi,18px);max-width:42ch;margin:22px 0 30px;color:var(--mute)}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
-.hero .sig{margin-top:34px;display:flex;gap:22px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.hero .sig{margin-top:30px;display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
 .hero .sig span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--rose);margin-right:8px;vertical-align:middle}
-.art{position:relative;justify-self:center;width:min(100%,460px);aspect-ratio:4/5}
-.arch{position:absolute;inset:0 12% 0 0;border-radius:999px 999px 6px 6px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(60,30,30,.45)}
-.arch img,.orb img{width:100%;height:100%;object-fit:cover;display:block}
-.arch img{animation:drift 14s ease-in-out infinite alternate}
-@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.1) translateY(-2%)}}
-.orb{position:absolute;right:0;bottom:6%;width:42%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid var(--bg);box-shadow:0 20px 40px -20px rgba(0,0,0,.4)}
-.stamp{position:absolute;left:-6%;top:10%;width:104px;height:104px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;text-align:center;font-family:"Bodoni Moda",serif;font-style:italic;font-size:15px;line-height:1.15;transform:rotate(-10deg)}
-.strip{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 36px;padding:16px max(5cqi,16px);border-block:1px solid var(--line);font-size:14px;color:var(--mute)}
-.strip b{font-weight:400;color:var(--ink)}
-@container (max-width:760px){.hero{grid-template-columns:1fr;padding-top:32px}.art{width:min(86%,380px);order:-1}.stamp{width:84px;height:84px;font-size:13px;left:-4%}}
+.mosaic{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:14px;height:clamp(340px,36cqi,470px);max-width:540px;justify-self:end;width:100%}
+.mosaic figure{margin:0;border-radius:18px;overflow:hidden;position:relative;background:var(--card)}
+.mosaic figure:first-child{grid-row:1/3}
+.mosaic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+.mosaic figure:hover img{transform:scale(1.05)}
+.mosaic figcaption{position:absolute;left:10px;bottom:10px;background:color-mix(in srgb,var(--bg) 88%,transparent);color:var(--ink);font-size:12px;padding:5px 12px;border-radius:999px}
+.cats{display:flex;justify-content:center;gap:clamp(14px,3cqi,40px);flex-wrap:wrap;padding:28px max(5cqi,16px) 8px}
+.cat{display:grid;justify-items:center;gap:10px;background:none;border:0;padding:4px;font-size:14px;color:var(--ink)}
+.cat span{width:clamp(72px,8cqi,96px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--card);box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--line);transition:box-shadow .25s}
+.cat:hover span{box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--rose)}
+.cat img{width:100%;height:100%;object-fit:cover}
+@container (max-width:760px){.hero{grid-template-columns:1fr;padding-top:28px}.mosaic{justify-self:stretch;height:320px;max-width:none}.cats{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}.cat{flex:none}}
 </style>
 <section class="hero" id="inicio">
   <div class="txt">
-    <p class="kick">Para ti, que siempre piensas en todos</p>
-    <h1>Hoy, <i>regalonéate</i> tú.</h1>
-    <p class="lede">Entre la pega, la casa y todo lo demás, también mereces algo solo para ti. Carteras nuevas, elegidas con cariño, para acompañarte a todas partes.</p>
-    <div class="cta"><a class="btn" href="#tienda">Descubrir la colección</a><a class="btn ghost" href="#tendencia">Ver tendencias</a></div>
-    <div class="sig"><span>Nuevas y con etiqueta</span><span>Débito y crédito</span><span>Ven a verlas en Cartagena</span></div>
+    <p class="kick">Nueva temporada · Carteras, bandoleras y mochilas</p>
+    <h1>Un detalle para ti, <i>con elegancia.</i></h1>
+    <p class="lede">Carteras nuevas y con etiqueta, elegidas para acompañarte con estilo en cada momento de tu día. Porque darte un gusto también es cuidarte.</p>
+    <div class="cta"><a class="btn" href="#tienda">Ver la colección</a><a class="btn ghost" href="#tendencia">Lo más buscado</a></div>
+    <div class="sig"><span>Marcas Amphora, Ziôl y Bubba</span><span>Débito y crédito</span><span>Visítanos en Cartagena</span></div>
   </div>
-  <div class="art">
-    <div class="arch"><img src="img/hero-a.jpg" alt="Tote acolchado rosa palo Amphora"></div>
-    <div class="orb"><img src="img/hero-b.jpg" alt="Mochila crema Ziôl" loading="lazy"></div>
-    <div class="stamp">Nueva<br>temporada</div>
+  <div class="mosaic">
+    <figure><img src="img/c4.jpg" alt="Cartera de hombro crema Amphora"><figcaption>Carteras</figcaption></figure>
+    <figure><img src="img/c17.jpg" alt="Bandolera burdeo Amphora"><figcaption>Bandoleras</figcaption></figure>
+    <figure><img src="img/c38.jpg" alt="Bandolera acolchada rosa Ziôl" loading="lazy"><figcaption>Acolchados</figcaption></figure>
   </div>
 </section>
-<div class="strip"><span><b>Amphora</b></span><span><b>Ziôl</b></span><span><b>Bubba</b></span><span><b>Trinus</b></span><span><b>Everlast</b></span><span>104 modelos disponibles</span></div>
+<nav class="cats" aria-label="Comprar por tipo">
+  <button class="cat" data-nav="Carteras"><span><img src="img/c49.jpg" alt="" loading="lazy"></span>Carteras</button>
+  <button class="cat" data-nav="Bandoleras"><span><img src="img/c38.jpg" alt="" loading="lazy"></span>Bandoleras</button>
+  <button class="cat" data-nav="Totes"><span><img src="img/c2.jpg" alt="" loading="lazy"></span>Totes</button>
+  <button class="cat" data-nav="Bolsos"><span><img src="img/c1.jpg" alt="" loading="lazy"></span>Bolsos</button>
+  <button class="cat" data-nav="Mochilas"><span><img src="img/c76.jpg" alt="" loading="lazy"></span>Mochilas</button>
+  <button class="cat" data-nav="Billeteras"><span><img src="img/c30.jpg" alt="" loading="lazy"></span>Billeteras</button>
+</nav>
 
 <style>
 .tr-h{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}
 .tr-h h2{font-size:clamp(32px,3.6vw,48px)}
 .tr-h p{margin:6px 0 0;color:var(--mute)}
 .arrows{display:flex;gap:8px}
-.arrows button{width:44px;height:44px;border:1px solid var(--ink);background:none;border-radius:50%;font-size:18px}
-.arrows button:hover{background:var(--ink);color:var(--bg)}
+.arrows button{width:44px;height:44px;border:1px solid var(--acc);color:var(--acc);background:none;border-radius:50%;font-size:18px}
+.arrows button:hover{background:var(--acc);color:var(--onacc)}
 .rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
 .rail::-webkit-scrollbar{display:none}
 .slide{flex:0 0 calc((100% - 48px)/4);scroll-snap-align:start;position:relative}
@@ -132,7 +141,7 @@ body.phone .app{max-width:400px;box-shadow:0 0 0 1px var(--line),0 30px 80px -30
 .slide .row{display:flex;gap:8px;margin-top:10px}
 .slide .row .btn{flex:1;padding:0 10px;font-size:13px}
 .dots{display:flex;gap:6px;justify-content:center;margin-top:18px}
-.dots i{width:24px;height:2px;background:var(--line);transition:background .3s}.dots i.on{background:var(--ink)}
+.dots i{width:24px;height:2px;background:var(--line);transition:background .3s}.dots i.on{background:var(--acc)}
 @container (max-width:980px){.slide{flex-basis:calc((100% - 32px)/3)}}
 @container (max-width:700px){.slide{flex-basis:72%}.arrows{display:none}}
 </style>
@@ -152,7 +161,7 @@ body.phone .app{max-width:400px;box-shadow:0 0 0 1px var(--line),0 30px 80px -30
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:20px;background:none;font-size:14px;white-space:nowrap}
 .chip span{color:var(--mute);margin-left:4px;font-size:12px}
-.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.chip.on span{color:inherit;opacity:.7}
+.chip.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}.chip.on span{color:inherit;opacity:.7}
 .brands{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0 4px;font-size:14px;color:var(--mute)}
 .brands button{border:0;background:none;min-height:36px;padding:0 8px;font-size:14px;text-decoration:underline transparent;text-underline-offset:4px}
 .brands button.on{color:var(--ink);text-decoration-color:var(--ink)}
@@ -178,7 +187,7 @@ body.phone .app{max-width:400px;box-shadow:0 0 0 1px var(--line),0 30px 80px -30
 .acts .btn{padding:0 8px;font-size:13px}
 .empty{padding:60px 0;text-align:center;color:var(--mute)}
 .sold .ph img{filter:grayscale(1);opacity:.55}
-.soldtag{position:absolute;inset:auto 0 0 0;background:var(--ink);color:var(--bg);text-align:center;font-size:13px;padding:8px;font-weight:400}
+.soldtag{position:absolute;inset:auto 0 0 0;background:var(--acc);color:var(--onacc);text-align:center;font-size:13px;padding:8px;font-weight:400}
 .slide .soldtag{bottom:0}
 .sold .price{color:var(--mute)}
 .btn[disabled]{opacity:.35;pointer-events:none}
@@ -196,7 +205,7 @@ body.editing .adm{display:grid}
 </style>
 <section class="band" id="tienda">
   <div class="wrap">
-    <div class="shop-h"><div><h2>La tienda</h2><p>Elige por tipo de cartera. Agrega a tu bolsa las que te gusten y envíanos tu pedido por WhatsApp: te confirmamos precio y disponibilidad al tiro.</p></div></div>
+    <div class="shop-h"><div><h2>La tienda</h2><p>Elige por tipo de cartera. Agrega a tu bolsa las que te gusten y envíanos tu pedido por WhatsApp: te confirmamos precio y disponibilidad a la brevedad.</p></div></div>
     <div class="chips" id="chips" role="tablist" aria-label="Filtrar por tipo"></div>
     <div class="brands" id="brands"></div>
     <div id="shelves"></div>
@@ -206,7 +215,8 @@ body.editing .adm{display:grid}
 <style>
 .pay{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .pay>div{padding:clamp(32px,5vw,72px) max(5cqi,20px);background:var(--card)}
-.pay .dark{background:var(--ink);color:var(--bg)}
+.pay .dark{background:var(--sage);color:var(--ink)}
+.pay>div:last-child{background:var(--powder)}
 .pay h2{font-size:clamp(30px,3.4vw,46px);margin-bottom:14px}
 .pay p{max-width:44ch;margin:0 0 20px}
 .term{width:150px;height:210px;border-radius:22px;background:linear-gradient(160deg,#2b2b30,#121214);position:relative;margin:6px 0 26px;box-shadow:0 24px 40px -20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.12)}
@@ -219,7 +229,7 @@ body.editing .adm{display:grid}
 </style>
 <section class="pay" id="visita">
   <div class="dark">
-    <h2>Paga como prefieras</h2>
+    <h2>Paga con tranquilidad</h2>
     <div class="term" aria-hidden="true"><i></i></div>
     <p>Tenemos máquina de Mercado Pago: puedes pagar con tarjeta de débito o de crédito, en persona o al retirar tu pedido.</p>
     <div class="pill"><span>Débito</span><span>Crédito</span><span>Mercado Pago</span></div>
@@ -227,7 +237,7 @@ body.editing .adm{display:grid}
   <div>
     <h2>Ven a verlas en persona</h2>
     <p class="addr">Avenida El Peral 277<br>San Sebastián, Cartagena</p>
-    <p>Tócalas, pruébatelas y elige con calma. Escríbenos antes por WhatsApp y te esperamos.</p>
+    <p>Puedes verlas y probártelas con calma antes de decidir. Escríbenos por WhatsApp para coordinar tu visita.</p>
     <div class="pill" style="gap:10px">
       <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Avenida+El+Peral+277,+San+Sebasti%C3%A1n,+Cartagena,+Chile" target="_blank" rel="noopener">Cómo llegar</a>
       <a class="btn wa" id="waVisit" href="#" target="_blank" rel="noopener">Agendar visita</a>
@@ -294,7 +304,7 @@ body.editing .adm{display:grid}
 .mtx p{margin:0}.mtx .btn{width:100%}
 .mbox .x{position:absolute;top:6px;right:6px;background:var(--bg);border-radius:50%}
 @media (max-width:700px){.mbox{grid-template-columns:1fr}.mbox img{aspect-ratio:4/5}}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;z-index:80;background:var(--ink);color:var(--bg);padding:12px 20px;font-size:14px;transition:.3s;pointer-events:none;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;z-index:80;background:var(--acc);color:var(--onacc);border-radius:999px;padding:12px 20px;font-size:14px;transition:.3s;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 <div class="view" role="group" aria-label="Vista">
@@ -327,7 +337,7 @@ const num=id=>String(id).padStart(2,'0');
 const title=p=>`${p.n} · ${p.c}`;
 const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 const waOne=p=>wa(`¡Hola! Me interesa comprar esta ${p.cat==='Billeteras'?'billetera':'pieza'}:\n• ${p.b} — ${title(p)} (N° ${num(p.id)} del catálogo)\n¿Me cuentas precio y disponibilidad? 😊`);
-const waAsk=p=>wa(`¡Hola! Vi que la ${p.b} — ${title(p)} (N° ${num(p.id)}) está agotada. ¿Me avisas si vuelve a llegar?`);
+const waAsk=p=>wa(`¡Hola! Vi que la ${p.b} — ${title(p)} (N° ${num(p.id)}) aparece ${soldWord(p.id).toLowerCase()}. ¿Me avisas si vuelve a estar disponible?`);
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let cart=load('mira-cart',{}),fav=new Set(load('mira-fav',[])),st={cat:'Todo',brand:'Todas',q:''},tab='bag';
@@ -346,12 +356,12 @@ const drawChips=()=>{
   $('#brands').innerHTML='Marca:'+brands.map(b=>`<button class="${st.brand===b?'on':''}" data-brand="${esc(b)}">${esc(b)}</button>`).join('');
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.nav===st.cat));
 };
-const S={};const isSold=id=>!!(S[id]&&S[id].agotado);
+const S={};const isSold=id=>!!(S[id]&&S[id].agotado);const soldWord=id=>S[id]&&S[id].reservado?'Reservada':'Agotada';
 const priceTx=id=>{const v=S[id]&&S[id].precio;return Number.isFinite(v)&&v>0?'$'+v.toLocaleString('es-CL'):''};
-const priceLine=id=>isSold(id)?'Agotada · pregunta si vuelve':(priceTx(id)?priceTx(id)+' · consulta por WhatsApp':'Precio por WhatsApp');
+const priceLine=id=>isSold(id)?soldWord(id)+' · pregunta por WhatsApp':(priceTx(id)?priceTx(id)+' · consulta por WhatsApp':'Precio por WhatsApp');
 const admBox=p=>`<div class="adm"><label class="sw">Marcar como agotada<input type="checkbox" data-sold="${p.id}" ${isSold(p.id)?'checked':''}></label><label class="pr">Precio $<input inputmode="numeric" placeholder="Ej: 24990" data-price="${p.id}" value="${S[p.id]&&S[p.id].precio?S[p.id].precio:''}"></label><small>Se guarda solo y lo ven todas al instante.</small></div>`;
 const card=p=>`<article class="card${isSold(p.id)?' sold':''}">
-  <div class="ph" data-view="${p.id}"><img src="img/${String(p.id).padStart(3,'0')}.jpg" alt="${esc(p.b+' '+title(p))}" loading="lazy">${isSold(p.id)?'<span class="soldtag">Agotada</span>':''}
+  <div class="ph" data-view="${p.id}"><img src="img/${String(p.id).padStart(3,'0')}.jpg" alt="${esc(p.b+' '+title(p))}" loading="lazy">${isSold(p.id)?'<span class="soldtag">'+soldWord(p.id)+'</span>':''}
   <button class="heart${fav.has(p.id)?' on':''}" data-fav="${p.id}" aria-label="Guardar en favoritas">${heart}</button>
   <button class="quick" data-view="${p.id}">Vista rápida</button></div>
   <div class="meta"><small>${esc(p.b)} · N° ${num(p.id)}</small><h4>${esc(title(p))}</h4><p>${esc(p.d)}</p><span class="price">${esc(priceLine(p.id))}</span>
@@ -367,7 +377,7 @@ const draw=()=>{drawChips();drawShop()};
 
 /* carousel */
 const rail=$('#rail');
-const drawRail=()=>{rail.innerHTML=TREND.map((id,i)=>{const p=byId[id];return `<div class="slide${isSold(id)?' sold':''}"><div class="ph" data-view="${id}"><img src="img/${String(id).padStart(3,'0')}.jpg" alt="${esc(p.b+' '+title(p))}" loading="${i<4?'eager':'lazy'}"><span class="tag">Tendencia</span>${isSold(id)?'<span class="soldtag">Agotada</span>':''}</div><small>${esc(p.b)}${priceTx(id)&&!isSold(id)?' · '+priceTx(id):''}</small><h3>${esc(title(p))}</h3><div class="row"><button class="btn ghost" data-add="${id}" ${isSold(id)?'disabled':''}>Agregar</button>${isSold(id)?`<a class="btn ghost" href="${waAsk(p)}" target="_blank" rel="noopener">Avisarme</a>`:`<a class="btn" href="${waOne(p)}" target="_blank" rel="noopener">Comprar</a>`}</div></div>`}).join('')};drawRail();
+const drawRail=()=>{rail.innerHTML=TREND.map((id,i)=>{const p=byId[id];return `<div class="slide${isSold(id)?' sold':''}"><div class="ph" data-view="${id}"><img src="img/${String(id).padStart(3,'0')}.jpg" alt="${esc(p.b+' '+title(p))}" loading="${i<4?'eager':'lazy'}"><span class="tag">Tendencia</span>${isSold(id)?'<span class="soldtag">'+soldWord(id)+'</span>':''}</div><small>${esc(p.b)}${priceTx(id)&&!isSold(id)?' · '+priceTx(id):''}</small><h3>${esc(title(p))}</h3><div class="row"><button class="btn ghost" data-add="${id}" ${isSold(id)?'disabled':''}>Agregar</button>${isSold(id)?`<a class="btn ghost" href="${waAsk(p)}" target="_blank" rel="noopener">Avisarme</a>`:`<a class="btn" href="${waOne(p)}" target="_blank" rel="noopener">Comprar</a>`}</div></div>`}).join('')};drawRail();
 const step=()=>rail.children[0].getBoundingClientRect().width+16;
 const pages=()=>Math.max(1,Math.ceil((rail.scrollWidth-rail.clientWidth)/step())+1);
 const drawDots=()=>{const n=pages(),cur=Math.round(rail.scrollLeft/step());$('#dots').innerHTML=Array.from({length:n},(_,i)=>`<i class="${i===Math.min(cur,n-1)?'on':''}"></i>`).join('')};
@@ -440,13 +450,36 @@ setView(load('mira-view','pc')==='phone');
 
 draw();sync();
 
-/* datos compartidos: agotados y precios (solo administradoras editan) */
 const redraw=()=>{drawShop();drawRail();drawDots();drawDrawer()};
+/* planilla de Google: estado y precio de cada producto */
+const SHEET_CSV='__SHEET_CSV__';
+let fromSheet=false;
+const parseCSV=t=>{const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);rows.push(r);r=[];f=''}else f+=c}
+  if(f||r.length){r.push(f);rows.push(r)}return rows};
+const loadSheet=async()=>{
+  if(!SHEET_CSV.startsWith('https://'))return;
+  try{const res=await fetch(SHEET_CSV+'&t='+Date.now(),{cache:'no-store'});if(!res.ok)return;
+    const rows=parseCSV(await res.text());const hd=rows.shift().map(x=>x.trim().toLowerCase());
+    const iN=hd.findIndex(x=>x.startsWith('n')),iE=hd.indexOf('estado'),iP=hd.findIndex(x=>x.startsWith('precio'));
+    if(iN<0||iE<0)return;
+    for(const k in S)delete S[k];
+    rows.forEach(r=>{const id=parseInt(r[iN],10);if(!id)return;const est=(r[iE]||'').trim().toLowerCase();
+      const pr=parseInt(String(r[iP]||'').replace(/\D/g,''),10);
+      S[id]={agotado:est==='agotado'||est==='reservado',reservado:est==='reservado',precio:Number.isFinite(pr)&&pr>0?pr:null}});
+    fromSheet=true;redraw();
+  }catch(e){}
+};
+loadSheet();setInterval(()=>{if(!document.hidden)loadSheet()},60000);
+
+/* datos compartidos: agotados y precios (solo administradoras editan) */
 let db=null,canEdit=false;const pend={};
 (async()=>{
   try{db=await claude.use('db')}catch(e){db=null}
   if(!db)return;
   db.collection('productos').onSnapshot(snap=>{
+    if(fromSheet)return;
     for(const k in S)delete S[k];
     snap.docs.forEach(d=>{S[d.id]=d.data()});
     if(!document.querySelector('.adm input:focus'))redraw();
