@@ -333,11 +333,11 @@ const WA='56948769698',CATS=['Carteras','Bandoleras','Totes','Bolsos','Mochilas'
 const TREND=[17,4,38,49,2,92,66,76,12,99,87,42];
 const $=s=>document.querySelector(s),byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const num=id=>String(id).padStart(2,'0');
+const num=id=>String(id+1);
 const title=p=>`${p.n} · ${p.c}`;
 const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
-const waOne=p=>wa(`¡Hola! Me interesa comprar esta ${p.cat==='Billeteras'?'billetera':'pieza'}:\n• ${p.b} — ${title(p)} (N° ${num(p.id)} del catálogo)\n¿Me cuentas precio y disponibilidad? 😊`);
-const waAsk=p=>wa(`¡Hola! Vi que la ${p.b} — ${title(p)} (N° ${num(p.id)}) aparece ${soldWord(p.id).toLowerCase()}. ¿Me avisas si vuelve a estar disponible?`);
+const waOne=p=>wa(`¡Hola! Me interesa comprar esta ${p.cat==='Billeteras'?'billetera':'pieza'}:\n• ${p.b} — ${title(p)} (código ${num(p.id)})\n¿Me cuentas precio y disponibilidad? 😊`);
+const waAsk=p=>wa(`¡Hola! Vi que la ${p.b} — ${title(p)} (código ${num(p.id)}) aparece ${soldWord(p.id).toLowerCase()}. ¿Me avisas si vuelve a estar disponible?`);
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let cart=load('mira-cart',{}),fav=new Set(load('mira-fav',[])),st={cat:'Todo',brand:'Todas',q:''},tab='bag';
@@ -364,7 +364,7 @@ const card=p=>`<article class="card${isSold(p.id)?' sold':''}">
   <div class="ph" data-view="${p.id}"><img src="img/${String(p.id).padStart(3,'0')}.jpg" alt="${esc(p.b+' '+title(p))}" loading="lazy">${isSold(p.id)?'<span class="soldtag">'+soldWord(p.id)+'</span>':''}
   <button class="heart${fav.has(p.id)?' on':''}" data-fav="${p.id}" aria-label="Guardar en favoritas">${heart}</button>
   <button class="quick" data-view="${p.id}">Vista rápida</button></div>
-  <div class="meta"><small>${esc(p.b)} · N° ${num(p.id)}</small><h4>${esc(title(p))}</h4><p>${esc(p.d)}</p><span class="price">${esc(priceLine(p.id))}</span>
+  <div class="meta"><small>${esc(p.b)} · Cód. ${num(p.id)}</small><h4>${esc(title(p))}</h4><p>${esc(p.d)}</p><span class="price">${esc(priceLine(p.id))}</span>
   <div class="acts"><button class="btn ghost" data-add="${p.id}" ${isSold(p.id)?'disabled':''}>Agregar a la bolsa</button>${isSold(p.id)?`<a class="btn ghost" href="${waAsk(p)}" target="_blank" rel="noopener">Avisarme</a>`:`<a class="btn" href="${waOne(p)}" target="_blank" rel="noopener">Comprar</a>`}</div>${admBox(p)}</div></article>`;
 const drawShop=()=>{
   const q=st.q.trim().toLowerCase();
@@ -396,9 +396,9 @@ const add=id=>{if(isSold(id)){toast('Esta cartera está agotada');return}cart[id
 const waAllText=()=>{const nm=$('#nm').value.trim();let ids=Object.keys(cart).map(Number);
   const ids0=ids;ids=ids0.filter(i=>!isSold(i));
   let t=`¡Hola!${nm?' Soy '+nm+'.':''} Quiero comprar estos productos de Mira Carteras:\n`;
-  CATS.forEach(c=>{const g=ids.filter(i=>byId[i].cat===c);if(g.length){t+=`\n${c}:\n`+g.map(i=>{const p=byId[i];return `• ${p.b} — ${title(p)} (N° ${num(i)})${cart[i]>1?' x'+cart[i]:''}`}).join('\n')+'\n'}});
+  CATS.forEach(c=>{const g=ids.filter(i=>byId[i].cat===c);if(g.length){t+=`\n${c}:\n`+g.map(i=>{const p=byId[i];return `• ${p.b} — ${title(p)} (código ${num(i)})${cart[i]>1?' x'+cart[i]:''}`}).join('\n')+'\n'}});
   return t+'\n¿Me confirmas precio y disponibilidad? Pago con débito o crédito 😊'};
-const line=(p,inBag)=>`<div class="line"><img src="img/${String(p.id).padStart(3,'0')}.jpg" alt=""><div><small>${esc(p.b)} · N° ${num(p.id)}${isSold(p.id)?' · <b style="color:var(--rose)">Agotada</b>':(priceTx(p.id)?' · '+priceTx(p.id):'')}</small><h4>${esc(title(p))}</h4>
+const line=(p,inBag)=>`<div class="line"><img src="img/${String(p.id).padStart(3,'0')}.jpg" alt=""><div><small>${esc(p.b)} · Cód. ${num(p.id)}${isSold(p.id)?' · <b style="color:var(--rose)">Agotada</b>':(priceTx(p.id)?' · '+priceTx(p.id):'')}</small><h4>${esc(title(p))}</h4>
   <div class="lact">${inBag?`<div class="qty"><button data-dec="${p.id}" aria-label="Quitar uno">−</button><span>${cart[p.id]}</span><button data-inc="${p.id}" aria-label="Agregar uno">+</button></div><button class="mini" data-rm="${p.id}">Quitar</button>`:`<button class="mini" data-add="${p.id}">Agregar a la bolsa</button><button class="mini" data-fav="${p.id}">Quitar</button>`}
   <a class="mini wa" href="${waOne(p)}" target="_blank" rel="noopener">Comprar solo esta</a></div></div></div>`;
 const drawDrawer=()=>{
@@ -420,7 +420,7 @@ $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeAll()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 
 /* quick view */
-const view=id=>{const p=byId[id];$('#mbox').innerHTML=`<img src="img/${String(id).padStart(3,'0')}.jpg" alt="${esc(p.b+' '+title(p))}"><div class="mtx"><small style="color:var(--mute)">${esc(p.b)} · ${esc(p.cat)} · N° ${num(id)}</small><h3>${esc(p.n)} <i>${esc(p.c)}</i></h3><p>${esc(p.d)}</p><p style="color:var(--rose)">${esc(priceLine(id))}</p><p style="color:var(--mute);font-size:14px">Nueva y con etiqueta. Precio y disponibilidad por WhatsApp. Pago con débito o crédito (Mercado Pago). También puedes verla en Avenida El Peral 277, San Sebastián.</p><button class="btn ghost" data-add="${id}" ${isSold(id)?'disabled':''}>Agregar a la bolsa</button><a class="btn wa" href="${isSold(id)?waAsk(p):waOne(p)}" target="_blank" rel="noopener">Comprar por WhatsApp</a><button class="mini" data-fav="${id}">${fav.has(id)?'♥ En tus favoritas':'♡ Guardar en favoritas'}</button></div><button class="x" data-close aria-label="Cerrar">×</button>`;
+const view=id=>{const p=byId[id];$('#mbox').innerHTML=`<img src="img/${String(id).padStart(3,'0')}.jpg" alt="${esc(p.b+' '+title(p))}"><div class="mtx"><small style="color:var(--mute)">${esc(p.b)} · ${esc(p.cat)} · Cód. ${num(id)}</small><h3>${esc(p.n)} <i>${esc(p.c)}</i></h3><p>${esc(p.d)}</p><p style="color:var(--rose)">${esc(priceLine(id))}</p><p style="color:var(--mute);font-size:14px">Nueva y con etiqueta. Precio y disponibilidad por WhatsApp. Pago con débito o crédito (Mercado Pago). También puedes verla en Avenida El Peral 277, San Sebastián.</p><button class="btn ghost" data-add="${id}" ${isSold(id)?'disabled':''}>Agregar a la bolsa</button><a class="btn wa" href="${isSold(id)?waAsk(p):waOne(p)}" target="_blank" rel="noopener">Comprar por WhatsApp</a><button class="mini" data-fav="${id}">${fav.has(id)?'♥ En tus favoritas':'♡ Guardar en favoritas'}</button></div><button class="x" data-close aria-label="Cerrar">×</button>`;
   $('#modal').classList.add('on');$('#veil').classList.add('on')};
 
 /* delegation */
@@ -462,10 +462,10 @@ const loadSheet=async()=>{
   if(!SHEET_CSV.startsWith('https://'))return;
   try{const res=await fetch(SHEET_CSV+'&t='+Date.now(),{cache:'no-store'});if(!res.ok)return;
     const rows=parseCSV(await res.text());const hd=rows.shift().map(x=>x.trim().toLowerCase());
-    const iN=hd.findIndex(x=>x.startsWith('n')),iE=hd.indexOf('estado'),iP=hd.findIndex(x=>x.startsWith('precio'));
+    const iN=hd.findIndex(x=>x.startsWith('c')&&x.includes('digo')||x.startsWith('n')),iE=hd.indexOf('estado'),iP=hd.findIndex(x=>x.startsWith('precio'));
     if(iN<0||iE<0)return;
     for(const k in S)delete S[k];
-    rows.forEach(r=>{const id=parseInt(r[iN],10);if(!id)return;const est=(r[iE]||'').trim().toLowerCase();
+    rows.forEach(r=>{const id=parseInt(r[iN],10)-1;if(!(id>0))return;const est=(r[iE]||'').trim().toLowerCase();
       const pr=parseInt(String(r[iP]||'').replace(/\D/g,''),10);
       S[id]={agotado:est==='agotado'||est==='reservado',reservado:est==='reservado',precio:Number.isFinite(pr)&&pr>0?pr:null}});
     fromSheet=true;redraw();
